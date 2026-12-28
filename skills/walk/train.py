@@ -1,0 +1,247 @@
+"""Train the G1 walk policy and save untrained, early, mid, and final checkpoints.
+
+--million-steps sets the length. A stopped run continues with --resume. early and
+mid are saved after 1/12 and 1/3 of the steps. final is the best policy, on
+practice starts, from the last quarter of the run, so the checkpoints are always
+in training order.
+"""
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from skills.walk.env import WalkBatch, mirror_action, mirror_observation, run_episodes
+from skills.walk.ppo import (
+    REWARD_SCALE,
+    ActorCritic,
+    compute_gae,
+    policy_fn,
+    ppo_update,
+    save_policy,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+ARTIFACTS = ROOT / "artifacts" / "walk"
+
+# Training starts use seeds below 500_000 and practice checks use 500_000 and up.
+# The published measurement uses seeds far above 1_000_000.
+TRAIN_SEED_LIMIT = 500_000
+PRACTICE_SEEDS = list(range(500_000, 500_016))
+GAMMA = 0.99
+
+
+class Trainer:
+    def __init__(self, robots, horizon, threads, push_speed, seed):
+        torch.manual_seed(seed)
+        self.rng = np.random.default_rng(seed)
+        self.horizon = horizon
+        self.env = WalkBatch(robots, threads, push_speed=push_speed)
+        self.obs = self.env.reset(self._seeds(robots))
+        # Spread the episode clocks, so the robots do not all time out together.
+        self.env.steps[:] = self.rng.integers(0, 500, robots)
+        self.model = ActorCritic(WalkBatch.observation_size, WalkBatch.action_size)
+        self.optimizer = torch.optim.Adam(self.model.parameters(), lr=3e-4)
+        self.steps = 0
+
+    def _seeds(self, count):
+        return self.rng.integers(0, TRAIN_SEED_LIMIT, count)
+
+    def save_state(self, path, progress):
+        """Everything needed to continue after a stop, written in one move."""
+        temporary = path.with_suffix(".tmp")
+        torch.save(
+            {
+                "model": self.model.state_dict(),
+                "optimizer": self.optimizer.state_dict(),
+                "steps": self.steps,
+                "progress": progress,
+            },
+            temporary,
+        )
+        temporary.replace(path)
+
+    def load_state(self, path):
+        state = torch.load(path, map_location="cpu", weights_only=True)
+        self.model.load_state_dict(state["model"])
+        self.optimizer.load_state_dict(state["optimizer"])
+        self.steps = state["steps"]
+        self.rng = np.random.default_rng([self.steps, 7])
+        self.obs = self.env.reset(self._seeds(self.env.count))
+        return state["progress"]
+
+    def update(self):
+        n, model = self.env.count, self.model
+        shape = (self.horizon, n)
+        obs_log = np.zeros((*shape, WalkBatch.observation_size), dtype=np.float32)
+        act_log = np.zeros((*shape, WalkBatch.action_size), dtype=np.float32)
+        logp, rewards, values, ends = (np.zeros(shape, dtype=np.float32) for _ in range(4))
+        distances, falls, parts = [], [], []
+        for t in range(self.horizon):
+            obs_log[t] = self.obs
+            with torch.no_grad():
+                mean, std, value = model(torch.as_tensor(self.obs))
+                dist = torch.distributions.Normal(mean, std)
+                action = dist.sample()
+                logp[t] = dist.log_prob(action).sum(-1).numpy()
+            act_log[t], values[t] = action.numpy(), value.numpy()
+            obs, reward, done, info = self.env.step(act_log[t])
+            rewards[t] = reward * REWARD_SCALE
+            if info["timeout"].any():
+                # The time limit is not a failure, so the future still counts.
+                with torch.no_grad():
+                    future = model(torch.as_tensor(obs))[2].numpy()
+                rewards[t] += GAMMA * future * info["timeout"]
+            ends[t] = done
+            parts.append([float(v.mean()) for v in info["parts"].values()])
+            if done.any():
+                which = np.nonzero(done)[0]
+                distances += info["distance"][which].tolist()
+                falls += info["fell"][which].tolist()
+                obs = self.env.reset(self._seeds(len(which)), which)
+            self.obs = obs
+        with torch.no_grad():
+            last = model(torch.as_tensor(self.obs))[2].numpy()
+        advantages, returns = compute_gae(rewards, values, ends, last, gamma=GAMMA)
+        explained = 1.0 - np.var(returns - values) / (np.var(returns) + 1e-8)
+        flat = obs_log.reshape(-1, WalkBatch.observation_size)
+        stats = ppo_update(
+            model,
+            self.optimizer,
+            {
+                "obs": flat,
+                "actions": act_log.reshape(-1, WalkBatch.action_size),
+                "log_probs": logp.reshape(-1),
+                "advantages": advantages.reshape(-1),
+                "returns": returns.reshape(-1),
+            },
+            mirror=(mirror_observation, mirror_action),
+        )
+        # Updated after the policy step, so the step compares like with like.
+        model.update_normalizer(torch.as_tensor(flat))
+        self.steps += n * self.horizon
+        stats.update(
+            steps=self.steps,
+            reward=float(rewards.mean() / REWARD_SCALE),
+            episodes=len(falls),
+            distance=float(np.mean(distances)) if distances else None,
+            falls_per_minute=float(sum(falls) / (n * self.horizon * 0.02 / 60)),
+            explained_variance=float(explained),
+            action_std=float(model.log_std.detach().exp().mean()),
+            parts=dict(zip(info["parts"], np.round(np.mean(parts, axis=0), 4).tolist())),
+        )
+        return stats
+
+
+def practice(model, threads):
+    """Score on practice starts: a robot that stays up and keeps the speed wins."""
+    episodes = run_episodes(policy_fn(model), PRACTICE_SEEDS, threads, push_speed=0.3, watch_limits=False)
+    mean = lambda key: float(np.mean([ep[key] for ep in episodes]))
+    result = {
+        "distance": mean("distance"),
+        "falls": mean("fell"),
+        "seconds": mean("seconds"),
+        "speed": mean("mean_forward_speed"),
+        "one_foot_share": mean("one_foot_share"),
+        "footsteps": mean("footsteps"),
+        "min_foot_gap": min(ep["min_foot_gap"] for ep in episodes),
+    }
+    result["score"] = result["seconds"] / 20.0 - abs(result["distance"] - 10.0) / 10.0
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Train the G1 walk policy on CPU")
+    parser.add_argument("--million-steps", type=float, default=12.0)
+    parser.add_argument("--robots", type=int, default=128)
+    parser.add_argument("--horizon", type=int, default=32)
+    parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--push", type=float, default=0.4, help="Largest training push in m/s")
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--resume", action="store_true", help="Continue a stopped run")
+    parser.add_argument("--out", type=Path, default=ARTIFACTS)
+    args = parser.parse_args()
+
+    torch.set_num_threads(4)
+    args.out.mkdir(parents=True, exist_ok=True)
+    trainer = Trainer(args.robots, args.horizon, args.threads, args.push, args.seed)
+    model = trainer.model
+
+    def save(name):
+        save_policy(
+            args.out / f"{name}.pt",
+            model,
+            WalkBatch.observation_size,
+            WalkBatch.action_size,
+            trainer.steps,
+        )
+
+    total = args.million_steps * 1e6
+    state_path = args.out / "training_state.pt"
+    progress = {
+        "waiting": [["early", total / 12], ["mid", total / 3]],
+        "next_check": 0.0,
+        "best": -1e9,
+        "elapsed": 0.0,
+        "history": [],
+        "checks": [],
+    }
+    if args.resume:
+        progress = trainer.load_state(state_path)
+        print(f"continuing at {trainer.steps / 1e6:.2f}M steps", flush=True)
+    else:
+        save("untrained")
+    check_every = min(500_000.0, total / 10)
+    before = progress["elapsed"]
+    started = time.time()
+    update = 0
+    while trainer.steps < total:
+        row = trainer.update()
+        update += 1
+        progress["elapsed"] = before + time.time() - started
+        row["elapsed_s"] = progress["elapsed"]
+        if update % 10 == 0:
+            progress["history"].append(row)
+        while progress["waiting"] and trainer.steps >= progress["waiting"][0][1]:
+            save(progress["waiting"].pop(0)[0])
+        if trainer.steps < progress["next_check"] and trainer.steps < total:
+            continue
+        progress["next_check"] = trainer.steps + check_every
+        check = practice(model, args.threads)
+        check.update(steps=trainer.steps, elapsed_s=progress["elapsed"])
+        progress["checks"].append(check)
+        saved = ""
+        if trainer.steps >= 0.75 * total and check["score"] > progress["best"]:
+            progress["best"] = check["score"]
+            save("final")
+            saved = " saved"
+        trainer.save_state(state_path, progress)
+        (args.out / "train_history.json").write_text(
+            json.dumps(
+                {
+                    "elapsed_s": progress["elapsed"],
+                    "steps": trainer.steps,
+                    "checks": progress["checks"],
+                    "updates": progress["history"],
+                },
+                indent=1,
+            ),
+            encoding="utf-8",
+        )
+        print(
+            f"{progress['elapsed'] / 60:6.1f} min {trainer.steps / 1e6:6.2f}M steps | practice "
+            f"{check['distance']:+.2f} m falls {check['falls']:.2f} up {check['seconds']:.1f} s "
+            f"steps {check['footsteps']:.0f} one-foot {check['one_foot_share']:.2f} "
+            f"gap {check['min_foot_gap']:.2f} | reward {row['reward']:.2f} "
+            f"value fit {row['explained_variance']:.2f} noise {row['action_std']:.2f} "
+            f"lr {row['lr']:.0e}{saved}",
+            flush=True,
+        )
+    print(f"saved checkpoints in {args.out}")
+
+
+if __name__ == "__main__":
+    main()

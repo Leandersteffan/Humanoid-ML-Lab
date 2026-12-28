@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humanoid-ML-Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Humanoid-ML-Lab</h1>
+    <p>A Unitree G1 learns to walk forward at 0.5 m/s. The view plays one held-out episode from the selected checkpoint.</p>
+  </header>
+
+  <p id="status" class="status">Loading checkpoints.</p>
+
+  <section class="controls" aria-label="Checkpoint">
+    <button type="button" data-name="standing">Standing</button>
+    <button type="button" data-name="untrained">Untrained</button>
+    <button type="button" data-name="early">Early</button>
+    <button type="button" data-name="mid">Mid</button>
+    <button type="button" data-name="final">Final</button>
+  </section>
+
+  <section class="stage">
+    <img id="frame" alt="G1 replay frame">
+    <div class="readout">
+      <p id="caption"></p>
+      <dl>
+        <div><dt>Distance</dt><dd id="distance">-</dd></div>
+        <div><dt>Speed</dt><dd id="speed">-</dd></div>
+        <div><dt>Fall</dt><dd id="fall">-</dd></div>
+      </dl>
+      <h2>Held-out measurement</h2>
+      <p id="summary"></p>
+      <table>
+        <thead>
+          <tr><th>Run</th><th>Distance</th><th>Falls</th><th>Speed</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

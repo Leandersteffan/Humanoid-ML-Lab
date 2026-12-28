@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/google-deepmind/mujoco_menagerie",
+  "path": "unitree_g1",
+  "commit": "98a70c569c4c1b6da467a20012f766ee1f8dc521",
+  "model": "g1_29dof_rev_1_0",
+  "files": ["g1.xml", "scene.xml", "LICENSE", "README.md", "assets/"],
+  "license": "BSD-3-Clause, copyright Unitree Robotics",
+  "note": "Official Menagerie files are unchanged. Training converts the position actuators to torque motors in memory and keeps the same joint ranges and force ranges."
+}

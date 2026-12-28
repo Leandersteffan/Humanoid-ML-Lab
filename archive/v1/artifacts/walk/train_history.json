@@ -1,0 +1,1805 @@
+{
+  "elapsed_s": 811.5322523117065,
+  "updates": [
+    {
+      "update": 1,
+      "steps": 2048,
+      "loss": 166.43569946289062,
+      "mean_episode_return": 122.93652996896311,
+      "mean_episode_distance": -0.5017649495801172,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 2,
+      "steps": 4096,
+      "loss": 174.7964630126953,
+      "mean_episode_return": 108.06696670715101,
+      "mean_episode_distance": -0.4657804342267371,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 3,
+      "steps": 6144,
+      "loss": 161.57518005371094,
+      "mean_episode_return": 65.23245906480571,
+      "mean_episode_distance": -0.5239137883760541,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 4,
+      "steps": 8192,
+      "loss": 157.4618377685547,
+      "mean_episode_return": 82.93044781727515,
+      "mean_episode_distance": -0.5327037594844712,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 5,
+      "steps": 10240,
+      "loss": 175.86148071289062,
+      "mean_episode_return": 104.80163349828175,
+      "mean_episode_distance": -0.44606822030084253,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 6,
+      "steps": 12288,
+      "loss": 168.32923889160156,
+      "mean_episode_return": 90.71367084330447,
+      "mean_episode_distance": -0.4117804356775226,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 7,
+      "steps": 14336,
+      "loss": 162.14016723632812,
+      "mean_episode_return": 103.56485059966079,
+      "mean_episode_distance": -0.46650267627332354,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 8,
+      "steps": 16384,
+      "loss": 199.49844360351562,
+      "mean_episode_return": 155.58409364460255,
+      "mean_episode_distance": -0.41465992496907017,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 9,
+      "steps": 18432,
+      "loss": 202.32957458496094,
+      "mean_episode_return": 100.1255565946208,
+      "mean_episode_distance": -0.3995294107430824,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 10,
+      "steps": 20480,
+      "loss": 180.8695831298828,
+      "mean_episode_return": 121.42049644268874,
+      "mean_episode_distance": -0.4082840820617447,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 11,
+      "steps": 22528,
+      "loss": 196.0011749267578,
+      "mean_episode_return": 129.7517717925068,
+      "mean_episode_distance": -0.3209291482103361,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 12,
+      "steps": 24576,
+      "loss": 202.8144989013672,
+      "mean_episode_return": 119.25013330577359,
+      "mean_episode_distance": -0.34249632643498795,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 13,
+      "steps": 26624,
+      "loss": 203.87237548828125,
+      "mean_episode_return": 111.35648939191748,
+      "mean_episode_distance": -0.31669607284890866,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 14,
+      "steps": 28672,
+      "loss": 217.4540252685547,
+      "mean_episode_return": 133.0436183573136,
+      "mean_episode_distance": -0.23319053881212498,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 15,
+      "steps": 30720,
+      "loss": 184.02735900878906,
+      "mean_episode_return": 133.62390736201513,
+      "mean_episode_distance": -0.2831303188707148,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 16,
+      "steps": 32768,
+      "loss": 227.01759338378906,
+      "mean_episode_return": 180.50911217227562,
+      "mean_episode_distance": -0.2625509627584549,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 17,
+      "steps": 34816,
+      "loss": 225.87010192871094,
+      "mean_episode_return": 201.43870332907545,
+      "mean_episode_distance": -0.19054934304238708,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 18,
+      "steps": 36864,
+      "loss": 231.1768798828125,
+      "mean_episode_return": 189.17404942948735,
+      "mean_episode_distance": -0.24374811012558315,
+      "fall_share": 1.0,
+      "episodes": 8
+    },
+    {
+      "update": 19,
+      "steps": 38912,
+      "loss": 221.0116424560547,
+      "mean_episode_return": 141.58212028942418,
+      "mean_episode_distance": -0.27018982333364805,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 20,
+      "steps": 40960,
+      "loss": 281.6602478027344,
+      "mean_episode_return": 211.4976547738576,
+      "mean_episode_distance": 0.023229888263748045,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 21,
+      "steps": 43008,
+      "loss": 310.9397277832031,
+      "mean_episode_return": 269.9288490487881,
+      "mean_episode_distance": 0.23949849965254408,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 22,
+      "steps": 45056,
+      "loss": 338.94171142578125,
+      "mean_episode_return": 293.77387647839447,
+      "mean_episode_distance": 0.22207226092909654,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 23,
+      "steps": 47104,
+      "loss": 289.70684814453125,
+      "mean_episode_return": 266.0705614600748,
+      "mean_episode_distance": 0.11868177834524198,
+      "fall_share": 1.0,
+      "episodes": 8
+    },
+    {
+      "update": 24,
+      "steps": 49152,
+      "loss": 272.7078857421875,
+      "mean_episode_return": 283.1439972124356,
+      "mean_episode_distance": 0.048162535229581735,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 25,
+      "steps": 51200,
+      "loss": 258.02410888671875,
+      "mean_episode_return": 274.84070733271545,
+      "mean_episode_distance": 0.06387892465785523,
+      "fall_share": 1.0,
+      "episodes": 7
+    },
+    {
+      "update": 26,
+      "steps": 53248,
+      "loss": 268.12579345703125,
+      "mean_episode_return": 207.75677073334845,
+      "mean_episode_distance": -0.026095951489296686,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 27,
+      "steps": 55296,
+      "loss": 221.9915771484375,
+      "mean_episode_return": 194.90110927701537,
+      "mean_episode_distance": -0.13463628709130426,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 28,
+      "steps": 57344,
+      "loss": 269.31695556640625,
+      "mean_episode_return": 246.6861565005279,
+      "mean_episode_distance": 0.07806202607503081,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 29,
+      "steps": 59392,
+      "loss": 296.432861328125,
+      "mean_episode_return": 191.03648949343577,
+      "mean_episode_distance": 0.06765473003414384,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 30,
+      "steps": 61440,
+      "loss": 277.1746520996094,
+      "mean_episode_return": 243.50302877765336,
+      "mean_episode_distance": 0.15426115296431622,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 31,
+      "steps": 63488,
+      "loss": 323.1684265136719,
+      "mean_episode_return": 263.99365622701356,
+      "mean_episode_distance": 0.39565828602901243,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 32,
+      "steps": 65536,
+      "loss": 302.3607482910156,
+      "mean_episode_return": 290.4157961168089,
+      "mean_episode_distance": 0.3020669226562068,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 33,
+      "steps": 67584,
+      "loss": 308.708251953125,
+      "mean_episode_return": 272.8128030665453,
+      "mean_episode_distance": 0.441684913348992,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 34,
+      "steps": 69632,
+      "loss": 327.89892578125,
+      "mean_episode_return": 351.7864580486328,
+      "mean_episode_distance": 0.4528278807139332,
+      "fall_share": 1.0,
+      "episodes": 9
+    },
+    {
+      "update": 35,
+      "steps": 71680,
+      "loss": 331.8269348144531,
+      "mean_episode_return": 275.0650057415677,
+      "mean_episode_distance": 0.42926175172885844,
+      "fall_share": 1.0,
+      "episodes": 9
+    },
+    {
+      "update": 36,
+      "steps": 73728,
+      "loss": 284.1264343261719,
+      "mean_episode_return": 253.56541418588372,
+      "mean_episode_distance": 0.2887445086476332,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 37,
+      "steps": 75776,
+      "loss": 316.64788818359375,
+      "mean_episode_return": 276.68000905282213,
+      "mean_episode_distance": 0.1373818252054249,
+      "fall_share": 1.0,
+      "episodes": 9
+    },
+    {
+      "update": 38,
+      "steps": 77824,
+      "loss": 350.1029357910156,
+      "mean_episode_return": 218.58135587841363,
+      "mean_episode_distance": 0.44894357769641197,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 39,
+      "steps": 79872,
+      "loss": 335.9605712890625,
+      "mean_episode_return": 282.8187472031698,
+      "mean_episode_distance": 0.5675929587219121,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 40,
+      "steps": 81920,
+      "loss": 329.1445617675781,
+      "mean_episode_return": 321.3156179964517,
+      "mean_episode_distance": 0.47461577934430665,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 41,
+      "steps": 83968,
+      "loss": 306.81744384765625,
+      "mean_episode_return": 350.96993762283375,
+      "mean_episode_distance": 0.42753439341571986,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 42,
+      "steps": 86016,
+      "loss": 405.107421875,
+      "mean_episode_return": 344.66182802209977,
+      "mean_episode_distance": 0.7374200996970763,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 43,
+      "steps": 88064,
+      "loss": 407.58441162109375,
+      "mean_episode_return": 275.0788114241301,
+      "mean_episode_distance": 0.587272413628243,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 44,
+      "steps": 90112,
+      "loss": 386.29052734375,
+      "mean_episode_return": 306.46619176333996,
+      "mean_episode_distance": 0.6856786999763917,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 45,
+      "steps": 92160,
+      "loss": 360.5105895996094,
+      "mean_episode_return": 356.62542322408444,
+      "mean_episode_distance": 0.7222546966434259,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 46,
+      "steps": 94208,
+      "loss": 354.6319274902344,
+      "mean_episode_return": 332.18115659962496,
+      "mean_episode_distance": 0.6708610125123096,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 47,
+      "steps": 96256,
+      "loss": 362.48095703125,
+      "mean_episode_return": 292.4981229236096,
+      "mean_episode_distance": 0.6100364394689188,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 48,
+      "steps": 98304,
+      "loss": 379.2531433105469,
+      "mean_episode_return": 319.42401010341376,
+      "mean_episode_distance": 0.6235462406036049,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 49,
+      "steps": 100352,
+      "loss": 339.57000732421875,
+      "mean_episode_return": 306.9513448757259,
+      "mean_episode_distance": 0.5699840752325966,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 50,
+      "steps": 102400,
+      "loss": 349.0281982421875,
+      "mean_episode_return": 357.0128927062903,
+      "mean_episode_distance": 0.6613324161743354,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 51,
+      "steps": 104448,
+      "loss": 399.64752197265625,
+      "mean_episode_return": 316.15837981387637,
+      "mean_episode_distance": 0.5843508122192875,
+      "fall_share": 1.0,
+      "episodes": 11
+    },
+    {
+      "update": 52,
+      "steps": 106496,
+      "loss": 386.91571044921875,
+      "mean_episode_return": 287.1519979605083,
+      "mean_episode_distance": 0.6915912106125087,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 53,
+      "steps": 108544,
+      "loss": 398.8362731933594,
+      "mean_episode_return": 301.063082359445,
+      "mean_episode_distance": 0.6838899279183814,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 54,
+      "steps": 110592,
+      "loss": 365.3168029785156,
+      "mean_episode_return": 297.65939442805586,
+      "mean_episode_distance": 0.7087348829094067,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 55,
+      "steps": 112640,
+      "loss": 365.4999084472656,
+      "mean_episode_return": 279.83661322825776,
+      "mean_episode_distance": 0.6665500453833672,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 56,
+      "steps": 114688,
+      "loss": 349.07745361328125,
+      "mean_episode_return": 314.12051513943317,
+      "mean_episode_distance": 0.730198302512972,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 57,
+      "steps": 116736,
+      "loss": 360.6971740722656,
+      "mean_episode_return": 312.1811837542162,
+      "mean_episode_distance": 0.5446644287659843,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 58,
+      "steps": 118784,
+      "loss": 348.0935974121094,
+      "mean_episode_return": 304.2858377804081,
+      "mean_episode_distance": 0.7157079907656184,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 59,
+      "steps": 120832,
+      "loss": 279.423583984375,
+      "mean_episode_return": 300.0126053558995,
+      "mean_episode_distance": 0.4447204980228327,
+      "fall_share": 1.0,
+      "episodes": 9
+    },
+    {
+      "update": 60,
+      "steps": 122880,
+      "loss": 344.792236328125,
+      "mean_episode_return": 268.2368131800866,
+      "mean_episode_distance": 0.530336242240898,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 61,
+      "steps": 124928,
+      "loss": 369.99493408203125,
+      "mean_episode_return": 332.093574320032,
+      "mean_episode_distance": 0.7147816254250153,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 62,
+      "steps": 126976,
+      "loss": 338.92437744140625,
+      "mean_episode_return": 352.1992055146787,
+      "mean_episode_distance": 0.6838571372807958,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 63,
+      "steps": 129024,
+      "loss": 344.1689147949219,
+      "mean_episode_return": 325.6599350063268,
+      "mean_episode_distance": 0.6607222693698801,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 64,
+      "steps": 131072,
+      "loss": 353.1462707519531,
+      "mean_episode_return": 312.3204365593647,
+      "mean_episode_distance": 0.5984278578683667,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 65,
+      "steps": 133120,
+      "loss": 340.8853454589844,
+      "mean_episode_return": 317.72462250765125,
+      "mean_episode_distance": 0.6240816954942562,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 66,
+      "steps": 135168,
+      "loss": 348.92559814453125,
+      "mean_episode_return": 301.89566586595606,
+      "mean_episode_distance": 0.6936560930635508,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 67,
+      "steps": 137216,
+      "loss": 348.9940185546875,
+      "mean_episode_return": 326.6212584016919,
+      "mean_episode_distance": 0.6074224549523983,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 68,
+      "steps": 139264,
+      "loss": 290.2087707519531,
+      "mean_episode_return": 297.8637386614554,
+      "mean_episode_distance": 0.6064414567465283,
+      "fall_share": 1.0,
+      "episodes": 9
+    },
+    {
+      "update": 69,
+      "steps": 141312,
+      "loss": 362.6739501953125,
+      "mean_episode_return": 266.9760667127313,
+      "mean_episode_distance": 0.49674342219531875,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 70,
+      "steps": 143360,
+      "loss": 308.6069030761719,
+      "mean_episode_return": 328.850183188272,
+      "mean_episode_distance": 0.6177067191071877,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 71,
+      "steps": 145408,
+      "loss": 331.69818115234375,
+      "mean_episode_return": 338.2504837328484,
+      "mean_episode_distance": 0.6579513784083978,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 72,
+      "steps": 147456,
+      "loss": 373.41851806640625,
+      "mean_episode_return": 313.329266141358,
+      "mean_episode_distance": 0.6850467167666837,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 73,
+      "steps": 149504,
+      "loss": 389.9776916503906,
+      "mean_episode_return": 306.3391627646668,
+      "mean_episode_distance": 0.7188903757229443,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 74,
+      "steps": 151552,
+      "loss": 388.9356384277344,
+      "mean_episode_return": 310.5169396660812,
+      "mean_episode_distance": 0.7150957410308936,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 75,
+      "steps": 153600,
+      "loss": 397.7091369628906,
+      "mean_episode_return": 321.1537305824461,
+      "mean_episode_distance": 0.7012511337985843,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 76,
+      "steps": 155648,
+      "loss": 414.8852844238281,
+      "mean_episode_return": 280.88692703249546,
+      "mean_episode_distance": 0.7018817653905859,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 77,
+      "steps": 157696,
+      "loss": 410.07000732421875,
+      "mean_episode_return": 270.05837777882454,
+      "mean_episode_distance": 0.69842338695945,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 78,
+      "steps": 159744,
+      "loss": 430.4003601074219,
+      "mean_episode_return": 297.4476482766264,
+      "mean_episode_distance": 0.7033022913668086,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 79,
+      "steps": 161792,
+      "loss": 391.21746826171875,
+      "mean_episode_return": 281.2917250980014,
+      "mean_episode_distance": 0.7007386134110659,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 80,
+      "steps": 163840,
+      "loss": 419.6366882324219,
+      "mean_episode_return": 270.2659689176014,
+      "mean_episode_distance": 0.7009088502297441,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 81,
+      "steps": 165888,
+      "loss": 376.588134765625,
+      "mean_episode_return": 298.9283947742885,
+      "mean_episode_distance": 0.6867957253244992,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 82,
+      "steps": 167936,
+      "loss": 416.237548828125,
+      "mean_episode_return": 308.08918653087665,
+      "mean_episode_distance": 0.6961402121413724,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 83,
+      "steps": 169984,
+      "loss": 388.3616638183594,
+      "mean_episode_return": 276.7386382573963,
+      "mean_episode_distance": 0.7052519428728297,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 84,
+      "steps": 172032,
+      "loss": 420.05340576171875,
+      "mean_episode_return": 282.4013095261026,
+      "mean_episode_distance": 0.7016421924779297,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 85,
+      "steps": 174080,
+      "loss": 402.1152038574219,
+      "mean_episode_return": 293.2621190122447,
+      "mean_episode_distance": 0.6994939370012689,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 86,
+      "steps": 176128,
+      "loss": 428.6744689941406,
+      "mean_episode_return": 287.4917939215584,
+      "mean_episode_distance": 0.6998797392622927,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 87,
+      "steps": 178176,
+      "loss": 409.44720458984375,
+      "mean_episode_return": 265.9681656081477,
+      "mean_episode_distance": 0.6961764772734906,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 88,
+      "steps": 180224,
+      "loss": 394.1542663574219,
+      "mean_episode_return": 283.32484938525266,
+      "mean_episode_distance": 0.6935582926146827,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 89,
+      "steps": 182272,
+      "loss": 369.8036193847656,
+      "mean_episode_return": 287.9279286405686,
+      "mean_episode_distance": 0.7086300421291567,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 90,
+      "steps": 184320,
+      "loss": 354.72216796875,
+      "mean_episode_return": 275.46985076310267,
+      "mean_episode_distance": 0.7141791067127043,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 91,
+      "steps": 186368,
+      "loss": 388.15167236328125,
+      "mean_episode_return": 276.0571323677193,
+      "mean_episode_distance": 0.6753811723662575,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 92,
+      "steps": 188416,
+      "loss": 385.5710144042969,
+      "mean_episode_return": 285.7085801733036,
+      "mean_episode_distance": 0.6991397315304694,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 93,
+      "steps": 190464,
+      "loss": 409.0664978027344,
+      "mean_episode_return": 312.05737243074594,
+      "mean_episode_distance": 0.7004703918618455,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 94,
+      "steps": 192512,
+      "loss": 377.1623229980469,
+      "mean_episode_return": 320.2299502061051,
+      "mean_episode_distance": 0.7119201803545274,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 95,
+      "steps": 194560,
+      "loss": 374.19244384765625,
+      "mean_episode_return": 296.1809548428146,
+      "mean_episode_distance": 0.6935449009146991,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 96,
+      "steps": 196608,
+      "loss": 400.8094482421875,
+      "mean_episode_return": 290.44672326426075,
+      "mean_episode_distance": 0.6929213402808214,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 97,
+      "steps": 198656,
+      "loss": 400.817626953125,
+      "mean_episode_return": 266.2759499573452,
+      "mean_episode_distance": 0.7057630547179017,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 98,
+      "steps": 200704,
+      "loss": 423.1578674316406,
+      "mean_episode_return": 270.6454133394858,
+      "mean_episode_distance": 0.7025183853821112,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 99,
+      "steps": 202752,
+      "loss": 410.18231201171875,
+      "mean_episode_return": 282.06901859908925,
+      "mean_episode_distance": 0.7043887979984897,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 100,
+      "steps": 204800,
+      "loss": 407.6288757324219,
+      "mean_episode_return": 281.3793155203327,
+      "mean_episode_distance": 0.7047172811564071,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 101,
+      "steps": 206848,
+      "loss": 430.02777099609375,
+      "mean_episode_return": 275.7407492159407,
+      "mean_episode_distance": 0.703195893676772,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 102,
+      "steps": 208896,
+      "loss": 403.6434326171875,
+      "mean_episode_return": 280.31087624066106,
+      "mean_episode_distance": 0.7015417878381661,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 103,
+      "steps": 210944,
+      "loss": 423.6959228515625,
+      "mean_episode_return": 287.1201792609966,
+      "mean_episode_distance": 0.7021656648566205,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 104,
+      "steps": 212992,
+      "loss": 406.8050231933594,
+      "mean_episode_return": 272.2040190117333,
+      "mean_episode_distance": 0.7136006995603094,
+      "fall_share": 1.0,
+      "episodes": 21
+    },
+    {
+      "update": 105,
+      "steps": 215040,
+      "loss": 422.9075927734375,
+      "mean_episode_return": 284.9122361017412,
+      "mean_episode_distance": 0.7183535862412171,
+      "fall_share": 1.0,
+      "episodes": 21
+    },
+    {
+      "update": 106,
+      "steps": 217088,
+      "loss": 392.0176696777344,
+      "mean_episode_return": 288.2774278319624,
+      "mean_episode_distance": 0.7116053230559267,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 107,
+      "steps": 219136,
+      "loss": 437.04083251953125,
+      "mean_episode_return": 277.25419040044903,
+      "mean_episode_distance": 0.7234067649057935,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 108,
+      "steps": 221184,
+      "loss": 443.9163818359375,
+      "mean_episode_return": 288.8663021034669,
+      "mean_episode_distance": 0.7117983797873584,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 109,
+      "steps": 223232,
+      "loss": 421.9656677246094,
+      "mean_episode_return": 259.9257244998456,
+      "mean_episode_distance": 0.7088796503881197,
+      "fall_share": 1.0,
+      "episodes": 23
+    },
+    {
+      "update": 110,
+      "steps": 225280,
+      "loss": 414.529296875,
+      "mean_episode_return": 290.48073335424345,
+      "mean_episode_distance": 0.7101267445936359,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 111,
+      "steps": 227328,
+      "loss": 433.26422119140625,
+      "mean_episode_return": 256.698786667754,
+      "mean_episode_distance": 0.7129933725965028,
+      "fall_share": 1.0,
+      "episodes": 23
+    },
+    {
+      "update": 112,
+      "steps": 229376,
+      "loss": 426.30133056640625,
+      "mean_episode_return": 285.24304551053837,
+      "mean_episode_distance": 0.7132738565821156,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 113,
+      "steps": 231424,
+      "loss": 435.1171569824219,
+      "mean_episode_return": 259.4005352558765,
+      "mean_episode_distance": 0.6968387305399069,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 114,
+      "steps": 233472,
+      "loss": 395.8158874511719,
+      "mean_episode_return": 282.77841422579826,
+      "mean_episode_distance": 0.7014882691826761,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 115,
+      "steps": 235520,
+      "loss": 398.0613098144531,
+      "mean_episode_return": 256.475145866833,
+      "mean_episode_distance": 0.7077254719790887,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 116,
+      "steps": 237568,
+      "loss": 398.2202453613281,
+      "mean_episode_return": 284.18474749827766,
+      "mean_episode_distance": 0.6997108538786468,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 117,
+      "steps": 239616,
+      "loss": 403.8031005859375,
+      "mean_episode_return": 266.032752861857,
+      "mean_episode_distance": 0.6961401208000848,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 118,
+      "steps": 241664,
+      "loss": 420.5452880859375,
+      "mean_episode_return": 270.21222515632286,
+      "mean_episode_distance": 0.6979800166489781,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 119,
+      "steps": 243712,
+      "loss": 402.36541748046875,
+      "mean_episode_return": 267.6612948117941,
+      "mean_episode_distance": 0.7011562949904124,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 120,
+      "steps": 245760,
+      "loss": 386.2565612792969,
+      "mean_episode_return": 290.30643391074966,
+      "mean_episode_distance": 0.7050033676457904,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 121,
+      "steps": 247808,
+      "loss": 398.78564453125,
+      "mean_episode_return": 285.55921617405943,
+      "mean_episode_distance": 0.6975435512816743,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 122,
+      "steps": 249856,
+      "loss": 421.0965270996094,
+      "mean_episode_return": 273.4558370044271,
+      "mean_episode_distance": 0.7012373602523108,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 123,
+      "steps": 251904,
+      "loss": 432.60650634765625,
+      "mean_episode_return": 297.7664353624883,
+      "mean_episode_distance": 0.7098189853364246,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 124,
+      "steps": 253952,
+      "loss": 463.1332092285156,
+      "mean_episode_return": 273.88580471723304,
+      "mean_episode_distance": 0.7070820900968254,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 125,
+      "steps": 256000,
+      "loss": 409.05645751953125,
+      "mean_episode_return": 252.86933914451208,
+      "mean_episode_distance": 0.7081574977666524,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 126,
+      "steps": 258048,
+      "loss": 425.8875427246094,
+      "mean_episode_return": 280.0377653028811,
+      "mean_episode_distance": 0.7127891476629755,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 127,
+      "steps": 260096,
+      "loss": 405.14459228515625,
+      "mean_episode_return": 306.4063097114541,
+      "mean_episode_distance": 0.7057049756288266,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 128,
+      "steps": 262144,
+      "loss": 406.33404541015625,
+      "mean_episode_return": 274.64806000943145,
+      "mean_episode_distance": 0.7026166793796782,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 129,
+      "steps": 264192,
+      "loss": 428.6092224121094,
+      "mean_episode_return": 258.99138233310634,
+      "mean_episode_distance": 0.7004645603378613,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 130,
+      "steps": 266240,
+      "loss": 388.99176025390625,
+      "mean_episode_return": 274.4131241265014,
+      "mean_episode_distance": 0.6906845161322954,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 131,
+      "steps": 268288,
+      "loss": 369.1032409667969,
+      "mean_episode_return": 279.7668778592512,
+      "mean_episode_distance": 0.6964313087066388,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 132,
+      "steps": 270336,
+      "loss": 366.231201171875,
+      "mean_episode_return": 293.80466540623667,
+      "mean_episode_distance": 0.6965559996470193,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 133,
+      "steps": 272384,
+      "loss": 388.5744934082031,
+      "mean_episode_return": 278.4860150972898,
+      "mean_episode_distance": 0.7015651308901977,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 134,
+      "steps": 274432,
+      "loss": 336.1321716308594,
+      "mean_episode_return": 281.4065849864572,
+      "mean_episode_distance": 0.6855262836730042,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 135,
+      "steps": 276480,
+      "loss": 374.5948486328125,
+      "mean_episode_return": 280.90085975265737,
+      "mean_episode_distance": 0.7056322218832924,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 136,
+      "steps": 278528,
+      "loss": 379.3453369140625,
+      "mean_episode_return": 273.969820971044,
+      "mean_episode_distance": 0.6921522320214575,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 137,
+      "steps": 280576,
+      "loss": 404.6644287109375,
+      "mean_episode_return": 290.55828197764373,
+      "mean_episode_distance": 0.7022797008313987,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 138,
+      "steps": 282624,
+      "loss": 436.1216735839844,
+      "mean_episode_return": 266.78193823224666,
+      "mean_episode_distance": 0.6941152774405561,
+      "fall_share": 1.0,
+      "episodes": 21
+    },
+    {
+      "update": 139,
+      "steps": 284672,
+      "loss": 397.4922790527344,
+      "mean_episode_return": 279.84690592234847,
+      "mean_episode_distance": 0.7064379021120238,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 140,
+      "steps": 286720,
+      "loss": 385.6224060058594,
+      "mean_episode_return": 273.6329816601729,
+      "mean_episode_distance": 0.6953726044067342,
+      "fall_share": 1.0,
+      "episodes": 22
+    },
+    {
+      "update": 141,
+      "steps": 288768,
+      "loss": 409.78533935546875,
+      "mean_episode_return": 290.7049714901256,
+      "mean_episode_distance": 0.701540420888636,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 142,
+      "steps": 290816,
+      "loss": 458.36236572265625,
+      "mean_episode_return": 269.1300126012289,
+      "mean_episode_distance": 0.7077162143330247,
+      "fall_share": 1.0,
+      "episodes": 21
+    },
+    {
+      "update": 143,
+      "steps": 292864,
+      "loss": 394.4524841308594,
+      "mean_episode_return": 292.18963220509283,
+      "mean_episode_distance": 0.7022350625238342,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 144,
+      "steps": 294912,
+      "loss": 402.9498596191406,
+      "mean_episode_return": 288.3201278276266,
+      "mean_episode_distance": 0.6975640539190554,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 145,
+      "steps": 296960,
+      "loss": 403.6769714355469,
+      "mean_episode_return": 291.38795999273077,
+      "mean_episode_distance": 0.693987533810999,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 146,
+      "steps": 299008,
+      "loss": 488.79058837890625,
+      "mean_episode_return": 291.6397079171662,
+      "mean_episode_distance": 0.7068789959368659,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 147,
+      "steps": 301056,
+      "loss": 389.17529296875,
+      "mean_episode_return": 286.92829668742144,
+      "mean_episode_distance": 0.7054603016511479,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 148,
+      "steps": 303104,
+      "loss": 438.2188720703125,
+      "mean_episode_return": 278.1889536294827,
+      "mean_episode_distance": 0.6925563429635326,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 149,
+      "steps": 305152,
+      "loss": 392.478271484375,
+      "mean_episode_return": 289.92253031151495,
+      "mean_episode_distance": 0.7035400838258481,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 150,
+      "steps": 307200,
+      "loss": 364.4722900390625,
+      "mean_episode_return": 276.2943650062289,
+      "mean_episode_distance": 0.690365550674601,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 151,
+      "steps": 309248,
+      "loss": 408.9195861816406,
+      "mean_episode_return": 268.2580142719599,
+      "mean_episode_distance": 0.6955259923262489,
+      "fall_share": 1.0,
+      "episodes": 21
+    },
+    {
+      "update": 152,
+      "steps": 311296,
+      "loss": 323.1538391113281,
+      "mean_episode_return": 295.5688872138003,
+      "mean_episode_distance": 0.6961331718461757,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 153,
+      "steps": 313344,
+      "loss": 470.293212890625,
+      "mean_episode_return": 267.4989916547402,
+      "mean_episode_distance": 0.7067383104090467,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 154,
+      "steps": 315392,
+      "loss": 477.1790771484375,
+      "mean_episode_return": 275.1624085140369,
+      "mean_episode_distance": 0.6980143352481635,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 155,
+      "steps": 317440,
+      "loss": 369.7957763671875,
+      "mean_episode_return": 286.05382638414875,
+      "mean_episode_distance": 0.7015942108138907,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 156,
+      "steps": 319488,
+      "loss": 378.5960693359375,
+      "mean_episode_return": 277.4238607627528,
+      "mean_episode_distance": 0.7004459082281922,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 157,
+      "steps": 321536,
+      "loss": 373.4296569824219,
+      "mean_episode_return": 281.0049703702665,
+      "mean_episode_distance": 0.6894367281677746,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 158,
+      "steps": 323584,
+      "loss": 411.7273254394531,
+      "mean_episode_return": 279.68041645205335,
+      "mean_episode_distance": 0.6941056183564618,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 159,
+      "steps": 325632,
+      "loss": 431.4141540527344,
+      "mean_episode_return": 280.49277818039894,
+      "mean_episode_distance": 0.7025252486580154,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 160,
+      "steps": 327680,
+      "loss": 363.2112121582031,
+      "mean_episode_return": 301.88814870867157,
+      "mean_episode_distance": 0.7084270493573775,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 161,
+      "steps": 329728,
+      "loss": 460.0936279296875,
+      "mean_episode_return": 281.7782173872523,
+      "mean_episode_distance": 0.7007648984205006,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 162,
+      "steps": 331776,
+      "loss": 389.6436767578125,
+      "mean_episode_return": 289.7750383637527,
+      "mean_episode_distance": 0.6996660544484282,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 163,
+      "steps": 333824,
+      "loss": 384.47662353515625,
+      "mean_episode_return": 309.40006690085704,
+      "mean_episode_distance": 0.6990932274279993,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 164,
+      "steps": 335872,
+      "loss": 383.4151611328125,
+      "mean_episode_return": 287.0233641563643,
+      "mean_episode_distance": 0.6909937930715829,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 165,
+      "steps": 337920,
+      "loss": 386.0272521972656,
+      "mean_episode_return": 307.903776440363,
+      "mean_episode_distance": 0.698327844124703,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 166,
+      "steps": 339968,
+      "loss": 408.4079895019531,
+      "mean_episode_return": 281.4037369037269,
+      "mean_episode_distance": 0.7002228903418328,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 167,
+      "steps": 342016,
+      "loss": 392.7705383300781,
+      "mean_episode_return": 297.820298097532,
+      "mean_episode_distance": 0.6867733300823253,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 168,
+      "steps": 344064,
+      "loss": 389.0135803222656,
+      "mean_episode_return": 288.7041423091707,
+      "mean_episode_distance": 0.6799278034007294,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 169,
+      "steps": 346112,
+      "loss": 518.0889892578125,
+      "mean_episode_return": 290.1429700044141,
+      "mean_episode_distance": 0.6998398118142928,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 170,
+      "steps": 348160,
+      "loss": 375.06170654296875,
+      "mean_episode_return": 284.80653213329674,
+      "mean_episode_distance": 0.6872588515643178,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 171,
+      "steps": 350208,
+      "loss": 470.2687683105469,
+      "mean_episode_return": 276.53176458953254,
+      "mean_episode_distance": 0.7083005192359728,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 172,
+      "steps": 352256,
+      "loss": 481.4611511230469,
+      "mean_episode_return": 283.10683781465576,
+      "mean_episode_distance": 0.6886106244044384,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 173,
+      "steps": 354304,
+      "loss": 492.6009216308594,
+      "mean_episode_return": 271.99979442594326,
+      "mean_episode_distance": 0.6979860241524258,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 174,
+      "steps": 356352,
+      "loss": 451.7287292480469,
+      "mean_episode_return": 278.8226752777307,
+      "mean_episode_distance": 0.6928730154236623,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 175,
+      "steps": 358400,
+      "loss": 396.228515625,
+      "mean_episode_return": 291.6006508471238,
+      "mean_episode_distance": 0.6859871373284868,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 176,
+      "steps": 360448,
+      "loss": 430.225830078125,
+      "mean_episode_return": 279.2299312568075,
+      "mean_episode_distance": 0.688409533827273,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 177,
+      "steps": 362496,
+      "loss": 387.9468688964844,
+      "mean_episode_return": 286.56432644697287,
+      "mean_episode_distance": 0.6993154668719332,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 178,
+      "steps": 364544,
+      "loss": 454.2386474609375,
+      "mean_episode_return": 304.38690089316407,
+      "mean_episode_distance": 0.6998228952445388,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 179,
+      "steps": 366592,
+      "loss": 415.2950439453125,
+      "mean_episode_return": 284.98013899752124,
+      "mean_episode_distance": 0.6924162946338827,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 180,
+      "steps": 368640,
+      "loss": 412.5013732910156,
+      "mean_episode_return": 305.9076959970997,
+      "mean_episode_distance": 0.7148946075047049,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 181,
+      "steps": 370688,
+      "loss": 410.362060546875,
+      "mean_episode_return": 302.45673090106,
+      "mean_episode_distance": 0.7076269632044829,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 182,
+      "steps": 372736,
+      "loss": 375.55181884765625,
+      "mean_episode_return": 274.22285609293795,
+      "mean_episode_distance": 0.7057579881759033,
+      "fall_share": 1.0,
+      "episodes": 15
+    },
+    {
+      "update": 183,
+      "steps": 374784,
+      "loss": 424.88641357421875,
+      "mean_episode_return": 276.03700225875974,
+      "mean_episode_distance": 0.7084840357459465,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 184,
+      "steps": 376832,
+      "loss": 418.9620056152344,
+      "mean_episode_return": 276.45963273478435,
+      "mean_episode_distance": 0.699936520777667,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 185,
+      "steps": 378880,
+      "loss": 303.42864990234375,
+      "mean_episode_return": 340.2702965275698,
+      "mean_episode_distance": 0.7096195050401114,
+      "fall_share": 1.0,
+      "episodes": 12
+    },
+    {
+      "update": 186,
+      "steps": 380928,
+      "loss": 334.4773864746094,
+      "mean_episode_return": 309.4237527227787,
+      "mean_episode_distance": 0.6711281020734378,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 187,
+      "steps": 382976,
+      "loss": 312.0835876464844,
+      "mean_episode_return": 310.0973604317243,
+      "mean_episode_distance": 0.7006844464858061,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 188,
+      "steps": 385024,
+      "loss": 372.2800598144531,
+      "mean_episode_return": 283.081839138492,
+      "mean_episode_distance": 0.6354989064578902,
+      "fall_share": 1.0,
+      "episodes": 14
+    },
+    {
+      "update": 189,
+      "steps": 387072,
+      "loss": 343.4520568847656,
+      "mean_episode_return": 251.59145289630436,
+      "mean_episode_distance": 0.37547373226654207,
+      "fall_share": 1.0,
+      "episodes": 13
+    },
+    {
+      "update": 190,
+      "steps": 389120,
+      "loss": 258.3699035644531,
+      "mean_episode_return": 251.31772738689264,
+      "mean_episode_distance": 0.3695673793746838,
+      "fall_share": 1.0,
+      "episodes": 10
+    },
+    {
+      "update": 191,
+      "steps": 391168,
+      "loss": 380.8309326171875,
+      "mean_episode_return": 263.79138881097106,
+      "mean_episode_distance": 0.5726185721816117,
+      "fall_share": 1.0,
+      "episodes": 16
+    },
+    {
+      "update": 192,
+      "steps": 393216,
+      "loss": 444.17169189453125,
+      "mean_episode_return": 274.86368312243064,
+      "mean_episode_distance": 0.7002052076196861,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 193,
+      "steps": 395264,
+      "loss": 554.3761596679688,
+      "mean_episode_return": 286.21577894329533,
+      "mean_episode_distance": 0.6969133853492451,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 194,
+      "steps": 397312,
+      "loss": 403.0008544921875,
+      "mean_episode_return": 305.87481641892145,
+      "mean_episode_distance": 0.704084560130296,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 195,
+      "steps": 399360,
+      "loss": 377.4324951171875,
+      "mean_episode_return": 288.43301299543793,
+      "mean_episode_distance": 0.6984191471625666,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 196,
+      "steps": 401408,
+      "loss": 479.3470458984375,
+      "mean_episode_return": 269.9031515367261,
+      "mean_episode_distance": 0.704202371174663,
+      "fall_share": 1.0,
+      "episodes": 18
+    },
+    {
+      "update": 197,
+      "steps": 403456,
+      "loss": 503.6900634765625,
+      "mean_episode_return": 271.1141857496751,
+      "mean_episode_distance": 0.702094290628648,
+      "fall_share": 1.0,
+      "episodes": 19
+    },
+    {
+      "update": 198,
+      "steps": 405504,
+      "loss": 403.28955078125,
+      "mean_episode_return": 285.4214378054103,
+      "mean_episode_distance": 0.7032553483816043,
+      "fall_share": 1.0,
+      "episodes": 20
+    },
+    {
+      "update": 199,
+      "steps": 407552,
+      "loss": 467.1807861328125,
+      "mean_episode_return": 290.5696585936675,
+      "mean_episode_distance": 0.7036348868311187,
+      "fall_share": 1.0,
+      "episodes": 17
+    },
+    {
+      "update": 200,
+      "steps": 409600,
+      "loss": 497.0635681152344,
+      "mean_episode_return": 261.9717760994775,
+      "mean_episode_distance": 0.7026243740662782,
+      "fall_share": 1.0,
+      "episodes": 21
+    }
+  ]
+}
