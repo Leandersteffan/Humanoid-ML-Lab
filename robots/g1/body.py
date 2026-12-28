@@ -125,8 +125,8 @@ def load_model(servo=False):
 
 
 class G1Body:
-    def __init__(self, servo=False):
-        self.model = load_model(servo=servo)
+    def __init__(self, servo=False, model=None):
+        self.model = load_model(servo=servo) if model is None else model
         self.data = mujoco.MjData(self.model)
         self.joint_names = [
             mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_JOINT, j)
@@ -157,11 +157,12 @@ class G1Body:
         self.kp = np.array([KP[_gain_key(name)] for name in self.joint_names])
         self.kd = np.array([KD[_gain_key(name)] for name in self.joint_names])
         self.leg_index = np.array([self.joint_names.index(name) for name in LEG_JOINTS])
-        key_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_KEY, STAND_KEY)
+        source = self.model if model is None else load_model()
+        key_id = mujoco.mj_name2id(source, mujoco.mjtObj.mjOBJ_KEY, STAND_KEY)
         if key_id < 0:
             raise RuntimeError("Missing stand keyframe.")
         self.stand_key = key_id
-        self.stand_qpos = self.model.key_qpos[key_id].copy()
+        self.stand_qpos = source.key_qpos[key_id].copy()
         self.stand_joints = self.stand_qpos[self.qpos_adr].copy()
         for name, value in CROUCH.items():
             self.stand_joints[self.joint_names.index(name)] = value

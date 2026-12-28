@@ -1,9 +1,9 @@
 import numpy as np
 import torch
 
-from skills.walk.env import WalkBatch
-from skills.walk.ppo import ActorCritic, compute_gae, policy_fn
-from skills.walk.train import Trainer
+from skills.locomotion.env import WalkBatch
+from skills.locomotion.ppo import ActorCritic, compute_gae, policy_fn
+from skills.locomotion.train import Trainer
 
 
 def test_the_policy_reacts_to_its_sensors_after_updates():

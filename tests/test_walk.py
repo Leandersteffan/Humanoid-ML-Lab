@@ -1,8 +1,7 @@
 import numpy as np
 
-from skills.walk.env import (
+from skills.locomotion.env import (
     ACTION_CLIP,
-    COMMAND,
     CYCLE_STEPS,
     MAX_STEPS,
     WalkBatch,
@@ -12,7 +11,7 @@ from skills.walk.env import (
     run_episodes,
     swing_profile,
 )
-from skills.walk.reward import walk_reward
+from skills.locomotion.reward import walk_reward
 
 
 def stand_still(obs):
@@ -22,7 +21,7 @@ def stand_still(obs):
 def reward_for(contact, swing, height):
     reward, parts = walk_reward(
         velocity=np.array([[0.5, 0.0, 0.0]]),
-        command=COMMAND[None],
+        command=np.array([[0.5, 0.0, 0.0]]),
         angular_velocity=np.zeros((1, 3)),
         gravity=np.array([[0.0, 0.0, -1.0]]),
         pelvis_height=np.array([0.755]),
@@ -46,7 +45,7 @@ def test_walk_observation_and_forward_command():
     obs = env.reset([3, 4, 5])
     assert obs.shape == (3, WalkBatch.observation_size)
     assert np.all(np.isfinite(obs))
-    assert COMMAND.tolist() == [0.5, 0.0, 0.0]
+    assert np.allclose(obs[:, 9:12], [0.5, 0.0, 0.0])
 
 
 def test_zero_action_holds_the_standing_targets():
@@ -120,3 +119,12 @@ def test_mirrored_robots_stay_mirrored():
     leg_angles = slice(14, 26)
     assert np.allclose(mirror_observation(obs)[0, leg_angles], obs[1, leg_angles], atol=0.03)
     assert abs(reward[0] - reward[1]) < 0.3
+
+
+def test_the_stand_task_asks_for_no_speed_and_no_rhythm():
+    env = WalkBatch(2, speed=0.0, stepping=False)
+    obs = env.reset([3, 4])
+    assert np.allclose(obs[:, 9:12], 0.0)
+    assert np.allclose(obs[:, 50:52], 0.0)
+    _, _, _, info = env.step(np.zeros((2, 12)))
+    assert np.allclose(info["parts"]["rhythm"], info["foot_contact"].all(axis=1))

@@ -4,45 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Humanoid-ML-Lab</title>
+  <meta name="description" content="A simulated Unitree G1 humanoid learns one skill after another. Push it and see if it stays up.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Humanoid-ML-Lab</h1>
-    <p>A Unitree G1 learns to walk forward at 0.5 m/s. The view plays one held-out episode from the selected checkpoint.</p>
+  <header class="bar">
+    <a class="name" href="./">Humanoid-ML-Lab</a>
+    <a href="https://github.com/Leandersteffan/Humanoid-ML-Lab">Code on GitHub</a>
   </header>
 
-  <p id="status" class="status">Loading checkpoints.</p>
-
-  <section class="controls" aria-label="Checkpoint">
-    <button type="button" data-name="standing">Standing</button>
-    <button type="button" data-name="untrained">Untrained</button>
-    <button type="button" data-name="early">Early</button>
-    <button type="button" data-name="mid">Mid</button>
-    <button type="button" data-name="final">Final</button>
-  </section>
-
-  <section class="stage">
-    <img id="frame" alt="G1 replay frame">
-    <div class="readout">
-      <p id="caption"></p>
-      <dl>
-        <div><dt>Distance</dt><dd id="distance">-</dd></div>
-        <div><dt>Speed</dt><dd id="speed">-</dd></div>
-        <div><dt>Fall</dt><dd id="fall">-</dd></div>
-        <div><dt>Time</dt><dd id="time">-</dd></div>
+  <main>
+    <section class="hero">
+      <div id="stage" class="stage" role="img" aria-label="A simulated G1 robot on a running track"></div>
+      <div class="hero-text">
+        <h1>This robot learned to walk by trial and error.</h1>
+        <p>It runs live in your browser. Click or tap it to give it a push.</p>
+        <p id="loading" class="loading">Starting the simulation&hellip;</p>
+        <div id="hero-controls" class="panel" hidden>
+          <div class="row"><span>Skill</span><div id="mode" class="choice"></div></div>
+          <div class="row"><span>Push</span><div data-strength class="choice"></div></div>
+          <div class="row"><span>From</span>
+            <div class="choice">
+              <button type="button" data-push="front">Front</button>
+              <button type="button" data-push="back">Back</button>
+              <button type="button" data-push="left">Left</button>
+              <button type="button" data-push="right">Right</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dl class="score">
+        <div><dt>Distance</dt><dd id="distance">0.0 m</dd></div>
+        <div><dt>Time</dt><dd id="time">0 s</dd></div>
+        <div><dt>Pushes</dt><dd id="pushes">0</dd></div>
+        <div><button type="button" id="pause">Pause</button></div>
       </dl>
-      <h2>Held-out measurement</h2>
-      <p id="summary"></p>
-      <table>
-        <thead>
-          <tr><th>Run</th><th>Training steps</th><th>Distance</th><th>Falls</th><th>Falls when pushed</th><th>Footsteps</th></tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </section>
+      <p id="fell" class="fell" hidden>It fell. Starting again.</p>
+    </section>
 
-  <script src="app.js"></script>
+    <section class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Every skill is trained from zero on the same robot. Open one to watch it get better.</p>
+      </div>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
+    <section class="wrap facts">
+      <h2>What is real about it</h2>
+      <div class="columns">
+        <div>
+          <h3>The body</h3>
+          <p>A Unitree G1 with all 29 joints. Every motor stops at its real torque limit, so no arm can move impossibly fast.</p>
+        </div>
+        <div>
+          <h3>The learning</h3>
+          <p>No movement is scripted. A small neural network starts with no idea and improves over millions of steps of practice on a laptop.</p>
+        </div>
+        <div>
+          <h3>The numbers</h3>
+          <p>Results come from 32 starts the robot never saw in training, each measured with and without pushes.</p>
+        </div>
+        <div>
+          <h3>The limits</h3>
+          <p>It is a simulation. The floor is flat, the legs can pass through each other, and no real robot has run this.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>By Leander Steffan. Robot model by Unitree Robotics from MuJoCo Menagerie. Physics by MuJoCo.</p>
+  </footer>
+
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Serve the project folder for the local page.
+"""Serve the website on this computer.
 
     py -3 serve.py
 
@@ -22,7 +22,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".css": "text/css; charset=utf-8",
         ".html": "text/html; charset=utf-8",
         ".json": "application/json; charset=utf-8",
-        ".jpg": "image/jpeg",
+        ".wasm": "application/wasm",
+        ".woff2": "font/woff2",
     }
 
     def do_GET(self):
