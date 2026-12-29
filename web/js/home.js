@@ -1,7 +1,7 @@
 import { choice, pauseButton, pushControls, still } from "./controls.js";
 import { Stage, loadShape } from "./scene.js";
 import { LiveSession } from "./session.js";
-import { SKILLS, loadRecordings, loadSkill } from "./skills.js";
+import { SKILLS, loadRecordings, loadSkill, pageOf } from "./skills.js";
 import { TilePainter } from "./tiles.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,7 +11,7 @@ function buildTiles() {
     const trained = skill.status === "trained";
     const tile = document.createElement(trained ? "a" : "article");
     tile.className = `tile ${skill.status}`;
-    if (trained) tile.href = `skill.html?skill=${skill.name}`;
+    if (trained) tile.href = pageOf(skill);
     tile.innerHTML = `
       <canvas aria-hidden="true"></canvas>
       <div class="tile-text">
@@ -25,6 +25,10 @@ function buildTiles() {
 }
 
 function fact(data) {
+  if (data.name === "javelin") {
+    const final = data.report.results.at(-1);
+    return `${final.mean_distance_m.toFixed(1)} m on average. ${final.valid_throws} of ${final.throws} throws count.`;
+  }
   const { calm, pushed } = data.report.results.find((r) => r.name === "final");
   const caught = Math.round((1 - pushed.fall_share) * pushed.episodes);
   const start = data.speed > 0
@@ -42,6 +46,11 @@ async function main() {
     if (skill.status === "planned") return painter.planned(canvas, skill);
     data[skill.name] = await loadSkill(skill.name);
     line.textContent = fact(data[skill.name]);
+    if (skill.name === "javelin") {
+      const throws = await loadRecordings(data.javelin, 43);
+      painter.throwing(canvas, throws.at(-1), data.javelin.settings);
+      return;
+    }
     const recordings = await loadRecordings(data[skill.name]);
     painter.trained(canvas, recordings.find((r) => r.run === "final" && r.label === "pushed"));
   });
@@ -65,7 +74,7 @@ async function main() {
   await session.use(data.walk, "final");
   choice(
     $("mode"),
-    SKILLS.filter((s) => s.status === "trained").reverse().map((s) => ({ label: s.title, value: s.name })),
+    SKILLS.filter((s) => s.status === "trained" && !s.page).reverse().map((s) => ({ label: s.title, value: s.name })),
     "walk",
     (name) => session.use(data[name], "final"),
   );

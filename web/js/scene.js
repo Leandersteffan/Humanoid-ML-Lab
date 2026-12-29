@@ -104,7 +104,7 @@ export function blend(a, b, share, out = new Float64Array(36)) {
   return out;
 }
 
-function numberTexture(text) {
+export function numberTexture(text) {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 128;
@@ -307,7 +307,7 @@ export function lights(scene, shadows = true) {
 }
 
 export class Stage {
-  constructor(host, { lanes = 3, camera = [2.7, -2.9, 1.35], look = 0.72 } = {}) {
+  constructor(host, { lanes = 3, ground, camera = [2.7, -2.9, 1.35], look = 0.72 } = {}) {
     this.host = host;
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(COLORS.sky);
@@ -325,9 +325,10 @@ export class Stage {
     });
     this.renderer.domElement.style.touchAction = "pan-y"; // the page still scrolls on a phone
     this.look = look;
+    this.back = 1;
     this.controls.target.set(0, 0, look);
     this.sun = lights(this.scene);
-    this.track = new Track(lanes);
+    this.track = ground ?? new Track(lanes);
     this.scene.add(this.track.group);
     this.shift = 0;
     this.resize();
@@ -348,15 +349,24 @@ export class Stage {
     this.camera.updateProjectionMatrix();
   }
 
-  follow(x, y, snap = false) {
+  follow(x, y, snap = false, share = snap ? 1 : 0.12) {
     const target = this.controls.target;
-    const share = snap ? 1 : 0.12;
     const move = new THREE.Vector3((x - target.x) * share, (y - target.y) * share, 0);
     target.add(move);
     this.camera.position.add(move);
     this.sun.position.set(target.x + 3, target.y - 4, 7);
     this.sun.target.position.set(target.x, target.y, 0);
     this.track.moveTo(target.x);
+  }
+
+  // Looks higher and steps back, so that something this many metres up stays in the picture.
+  lift(rise, share) {
+    const { target } = this.controls;
+    const offset = this.camera.position.clone().sub(target);
+    const step = 1 + ((1 + 0.28 * rise) / this.back - 1) * share;
+    target.z += (this.look + 0.68 * rise - target.z) * share;
+    this.camera.position.copy(target).add(offset.multiplyScalar(step));
+    this.back *= step;
   }
 
   // frame(seconds since the last picture) runs before every picture.

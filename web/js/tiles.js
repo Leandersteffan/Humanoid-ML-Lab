@@ -1,5 +1,7 @@
 // The moving pictures on the overview tiles. One hidden WebGL view draws all of them.
 
+import { blendThrow } from "./contest.js";
+import { Field, javelinModel, placeJavelin } from "./field.js";
 import { COLORS, PushArrow, RobotModel, THREE, Track, blend, lights } from "./scene.js";
 
 function stick(from, to, radius, color) {
@@ -18,9 +20,7 @@ function stick(from, to, radius, color) {
 // Props are placed in the world, at the right hand of the finished pose.
 function addProp(kind, scene, hand) {
   const { x, y, z } = hand;
-  if (kind === "javelin") {
-    scene.add(stick([x - 1.0, y, z - 0.12], [x + 1.3, y, z + 0.3], 0.013, COLORS.track));
-  } else if (kind === "foil") {
+  if (kind === "foil") {
     scene.add(stick([x, y, z], [x + 0.95, y, z + 0.06], 0.007, COLORS.track));
     const guard = new THREE.Mesh(
       new THREE.SphereGeometry(0.055, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
@@ -84,6 +84,30 @@ export class TilePainter {
           const push = recording.pushes.find((p) => seconds > p.time - 0.25 && seconds < p.time + 1.3);
           if (push) arrow.show(seconds - push.time, push.x, push.y, model.chest());
           else arrow.hide();
+        },
+      };
+    });
+  }
+
+  throwing(canvas, recording, settings) {
+    this.view(canvas, (scene, camera) => {
+      scene.background = new THREE.Color(COLORS.sky);
+      scene.fog = new THREE.Fog(COLORS.sky, 9, 30);
+      const sun = lights(scene);
+      const model = new RobotModel(this.shape);
+      const javelin = javelinModel(settings.air);
+      scene.add(new Field(settings.line, 15).group, model.root, javelin);
+      const pose = new Float64Array(43);
+      return {
+        update: (time) => {
+          const at = Math.min((time % (recording.frames / 50 + 0.6)) * 50, recording.frames - 1.001);
+          const first = Math.floor(at);
+          blendThrow(recording.poses[first], recording.poses[first + 1], at - first, pose);
+          model.setPose(pose);
+          placeJavelin(javelin, pose);
+          camera.position.set(1.6, -4.3, 1.35);
+          camera.lookAt(0.45, 0, 0.85);
+          sun.position.set(3, -4, 7);
         },
       };
     });

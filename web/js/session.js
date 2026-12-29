@@ -7,15 +7,17 @@ const STEP = 0.02;
 const REST_AFTER_FALL = 2.2; // s
 let engine = null;
 
-function loadEngine() {
-  engine ??= (async () => {
-    const [{ default: loadMujoco }, xml] = await Promise.all([
-      import("../vendor/mujoco/mujoco.js"),
-      fetch("data/g1/physics.xml").then((r) => r.text()),
-    ]);
-    return { mujoco: await loadMujoco(), xml };
-  })();
+function loadMujoco() {
+  engine ??= import("../vendor/mujoco/mujoco.js").then((module) => module.default());
   return engine;
+}
+
+export async function loadEngine(robot = "g1") {
+  const [mujoco, xml] = await Promise.all([
+    loadMujoco(),
+    fetch(`data/${robot}/physics.xml`).then((r) => r.text()),
+  ]);
+  return { mujoco, xml };
 }
 
 export class LiveSession {

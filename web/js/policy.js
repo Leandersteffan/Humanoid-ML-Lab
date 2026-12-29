@@ -1,27 +1,26 @@
 // The trained network and the observation it expects.
 // Mirrors skills/locomotion/env.py and ppo.py; tests/web_check.mjs compares the two.
 
-const OBSERVATION = 54;
-const ACTIONS = 12;
-const LAYERS = [OBSERVATION, 256, 128, ACTIONS];
+const HIDDEN = [256, 128];
 
 export class Policy {
-  constructor(buffer) {
+  constructor(buffer, inputs = 54, outputs = 12) {
     const data = new Float32Array(buffer);
+    const sizes = [inputs, ...HIDDEN, outputs];
     let at = 0;
     const take = (count) => data.subarray(at, (at += count));
-    this.mean = take(OBSERVATION);
-    this.spread = take(OBSERVATION);
+    this.mean = take(inputs);
+    this.spread = take(inputs);
     this.layers = [];
-    for (let i = 1; i < LAYERS.length; i++) {
-      this.layers.push({ weight: take(LAYERS[i] * LAYERS[i - 1]), bias: take(LAYERS[i]) });
+    for (let i = 1; i < sizes.length; i++) {
+      this.layers.push({ weight: take(sizes[i] * sizes[i - 1]), bias: take(sizes[i]) });
     }
     if (at !== data.length) throw new Error("The network file has an unexpected size.");
   }
 
   act(observation) {
-    let x = new Float64Array(OBSERVATION);
-    for (let i = 0; i < OBSERVATION; i++) {
+    let x = new Float64Array(this.mean.length);
+    for (let i = 0; i < x.length; i++) {
       x[i] = Math.min(8, Math.max(-8, (observation[i] - this.mean[i]) / this.spread[i]));
     }
     this.layers.forEach(({ weight, bias }, index) => {

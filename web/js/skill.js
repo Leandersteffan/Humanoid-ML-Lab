@@ -3,11 +3,11 @@ import { choice, pauseButton, pushControls, still } from "./controls.js";
 import { Race, scoreboard } from "./race.js";
 import { Stage, loadShape } from "./scene.js";
 import { LiveSession } from "./session.js";
-import { RUNS, SKILLS, loadRecordings, loadSkill, steps } from "./skills.js";
+import { RUNS, SKILLS, loadRecordings, loadSkill, nextSkill, pageOf, steps } from "./skills.js";
 
 const $ = (id) => document.getElementById(id);
 const asked = new URLSearchParams(location.search).get("skill");
-const entry = SKILLS.find((s) => s.name === asked && s.status === "trained") ?? SKILLS.find((s) => s.name === "walk");
+const entry = SKILLS.find((s) => s.name === asked && s.status === "trained" && !s.page) ?? SKILLS.find((s) => s.name === "walk");
 
 const TEXT = {
   walk: {
@@ -52,9 +52,9 @@ async function main() {
   $("title").textContent = TEXT.title;
   $("intro").textContent = TEXT.intro;
   $("paid").textContent = TEXT.paid;
-  const other = SKILLS.find((s) => s.status === "trained" && s.name !== entry.name);
-  $("other").href = other ? `skill.html?skill=${other.name}` : "./#tiles";
-  $("other").textContent = other ? `Next skill: ${other.title}` : "All skills";
+  const other = nextSkill(entry.name);
+  $("other").href = pageOf(other);
+  $("other").textContent = `Next skill: ${other.title}`;
 
   const data = await loadSkill(entry.name);
   table(data);
@@ -72,7 +72,7 @@ async function main() {
   const stage = new Stage($("stage"), {
     lanes: 5, camera: walking ? [4.6, -3.9, 2.3] : [5.4, -3.2, 2.2], look: 0.7,
   });
-  const race = new Race(stage, shape, recordings, Object.keys(RUNS));
+  const race = new Race(stage, shape, recordings, data.report.results.map((r) => r.name));
   race.setFocus("final");
   scoreboard($("board"), race, data);
   race.seek(0);
@@ -127,7 +127,7 @@ async function main() {
   pauseButton($("live-pause"), session);
   choice(
     $("checkpoint"),
-    Object.entries(RUNS).map(([value, label]) => ({ label, value })),
+    data.report.results.map(({ name }) => ({ label: RUNS[name], value: name })),
     "final",
     (name) => session.use(data, name, { restart: true }),
   );

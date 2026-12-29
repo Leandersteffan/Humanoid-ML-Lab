@@ -90,8 +90,8 @@ export class LiveRobot {
   }
 }
 
-export async function loadPolicy(url) {
+export async function loadPolicy(url, ...sizes) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Could not load ${url}`);
-  return new Policy(await response.arrayBuffer());
+  return new Policy(await response.arrayBuffer(), ...sizes);
 }

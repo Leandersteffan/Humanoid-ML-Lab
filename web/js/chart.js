@@ -10,12 +10,28 @@ function add(parent, tag, attributes = {}, text) {
   return element;
 }
 
+// What the curve shows for each skill. A goal is drawn as a dashed line.
+const VIEWS = {
+  walk: {
+    value: (p) => p.distance, unit: "m", goal: 10, goalName: "Goal: 10 m", ticks: [0, 2.5, 5, 7.5, 10],
+    label: "Distance walked in 20 seconds over the course of training",
+  },
+  stand: {
+    value: (p) => p.seconds, unit: "s", goal: 20, goalName: "Goal: 20 s", ticks: [0, 5, 10, 15, 20],
+    label: "Seconds on its feet over the course of training",
+  },
+  javelin: {
+    value: (p) => p.distance, unit: "m",
+    label: "Distance of the throw over the course of training",
+  },
+};
+
 export function learningCurve(host, data) {
-  const walking = data.speed > 0;
-  const value = (p) => (walking ? p.distance : p.seconds);
-  const unit = walking ? "m" : "s";
-  const goal = walking ? data.speed * 20 : 20;
-  const top = goal * 1.15;
+  const { value, unit, goal, goalName, label, ticks: fixed } = VIEWS[data.name];
+  const highest = Math.max(...data.curve.map(value));
+  const spacing = highest > 12 ? 5 : 2;
+  const ticks = fixed ?? Array.from({ length: Math.floor(highest / spacing) + 2 }, (_, i) => i * spacing);
+  const top = goal ? goal * 1.15 : Math.max(highest * 1.1, ticks.at(-1));
   const low = Math.min(0, ...data.curve.map(value));
   const last = data.curve.at(-1).steps;
   const saved = data.report.results.filter((r) => ["early", "mid", "final"].includes(r.name));
@@ -31,16 +47,14 @@ export function learningCurve(host, data) {
     const beside = (at) => (at > width - 80 ? { x: at - 4, "text-anchor": "end" } : { x: at + 9 });
     const svg = add(host, "svg", {
       viewBox: `0 0 ${width} ${height}`, width, height, role: "img",
-      "aria-label": walking
-        ? "Distance walked in 20 seconds over the course of training"
-        : "Seconds on its feet over the course of training",
+      "aria-label": label,
     });
-    for (const tick of walking ? [0, 2.5, 5, 7.5, 10] : [0, 5, 10, 15, 20]) {
+    for (const tick of ticks) {
       add(svg, "line", { x1: box.left, x2: width - box.right, y1: y(tick), y2: y(tick), class: tick === goal ? "goal" : "grid" });
       add(svg, "text", { x: box.left - 8, y: y(tick) + 4, "text-anchor": "end" }, `${tick}`);
     }
-    add(svg, "text", { x: box.left + 6, y: y(goal) - 7 }, walking ? "Goal: 10 m" : "Goal: 20 s");
-    const every = last > 6e6 ? 2e6 : last > 3e6 ? 1e6 : 5e5;
+    if (goal) add(svg, "text", { x: box.left + 6, y: y(goal) - 7 }, goalName);
+    const every = last > 16e6 ? 4e6 : last > 6e6 ? 2e6 : last > 3e6 ? 1e6 : 5e5;
     for (let s = 0; s <= last; s += every) {
       add(svg, "text", { x: x(s), y: height - 26, "text-anchor": "middle" }, `${s / 1e6}`);
     }

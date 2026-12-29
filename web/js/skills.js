@@ -21,14 +21,9 @@ export const SKILLS = [
   {
     name: "javelin",
     title: "Throw a javelin",
-    status: "planned",
-    line: "Run up, throw far, and stay behind the line.",
-    prop: "javelin",
-    pose: {
-      waist_yaw: -0.5,
-      hip_pitch: both(-0.75, 0.35), knee: both(0.75, 0.35), ankle_pitch: both(-0.05, -0.3),
-      shoulder_pitch: both(-1.5, 0.9), shoulder_roll: both(0.25, -1.5), elbow: both(1.2, 0.5),
-    },
+    status: "trained",
+    page: "javelin.html",
+    line: "Draw back, step, throw far, and stay behind the line.",
   },
   {
     name: "fencing",
@@ -65,8 +60,16 @@ export const SKILLS = [
   },
 ];
 
+export const pageOf = (skill) => skill.page ?? `skill.html?skill=${skill.name}`;
+
+export function nextSkill(name) {
+  const trained = SKILLS.filter((s) => s.status === "trained");
+  return trained[(trained.findIndex((s) => s.name === name) + 1) % trained.length];
+}
+
 export const RUNS = {
   "no policy": "No training",
+  "sketch only": "No training",
   untrained: "Untrained",
   early: "Early",
   mid: "Mid",
@@ -84,12 +87,13 @@ export async function loadSkill(name) {
 }
 
 // Recorded poses, 36 numbers each: position, orientation, 29 joint angles.
-export async function loadRecordings(skill) {
+// A throw has 7 more for the javelin's position and orientation.
+export async function loadRecordings(skill, size = 36) {
   const raw = await fetch(`data/${skill.name}/recordings.bin`).then((r) => r.arrayBuffer());
   return skill.recordings.map((facts) => ({
     ...facts,
     poses: Array.from({ length: facts.frames }, (_, i) =>
-      new Float32Array(raw, facts.offset + i * 144, 36),
+      new Float32Array(raw, facts.offset + i * size * 4, size),
     ),
   }));
 }

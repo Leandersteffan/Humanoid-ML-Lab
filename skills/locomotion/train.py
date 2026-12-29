@@ -34,16 +34,19 @@ GAMMA = 0.99
 
 class Trainer:
     def __init__(self, robots, horizon, threads, push_speed, seed, skill=SKILLS["walk"]):
-        torch.manual_seed(seed)
-        self.rng = np.random.default_rng(seed)
-        self.horizon = horizon
-        self.env = WalkBatch(
+        env = WalkBatch(
             robots, threads, push_speed=push_speed, speed=skill.speed, stepping=skill.stepping
         )
-        self.obs = self.env.reset(self._seeds(robots))
+        self._start(env, horizon, seed, mirror=(mirror_observation, mirror_action))
         # Spread the episode clocks, so the robots do not all time out together.
         self.env.steps[:] = self.rng.integers(0, 500, robots)
-        self.model = ActorCritic(WalkBatch.observation_size, WalkBatch.action_size)
+
+    def _start(self, env, horizon, seed, mirror=None, start_std=0.6):
+        torch.manual_seed(seed)
+        self.rng = np.random.default_rng(seed)
+        self.env, self.horizon, self.mirror = env, horizon, mirror
+        self.obs = env.reset(self._seeds(env.count))
+        self.model = ActorCritic(env.observation_size, env.action_size, start_std=start_std)
         self.optimizer = torch.optim.Adam(self.model.parameters(), lr=3e-4)
         self.steps = 0
 
@@ -76,8 +79,8 @@ class Trainer:
     def update(self):
         n, model = self.env.count, self.model
         shape = (self.horizon, n)
-        obs_log = np.zeros((*shape, WalkBatch.observation_size), dtype=np.float32)
-        act_log = np.zeros((*shape, WalkBatch.action_size), dtype=np.float32)
+        obs_log = np.zeros((*shape, self.env.observation_size), dtype=np.float32)
+        act_log = np.zeros((*shape, self.env.action_size), dtype=np.float32)
         logp, rewards, values, ends = (np.zeros(shape, dtype=np.float32) for _ in range(4))
         distances, falls, parts = [], [], []
         for t in range(self.horizon):
@@ -107,18 +110,18 @@ class Trainer:
             last = model(torch.as_tensor(self.obs))[2].numpy()
         advantages, returns = compute_gae(rewards, values, ends, last, gamma=GAMMA)
         explained = 1.0 - np.var(returns - values) / (np.var(returns) + 1e-8)
-        flat = obs_log.reshape(-1, WalkBatch.observation_size)
+        flat = obs_log.reshape(-1, self.env.observation_size)
         stats = ppo_update(
             model,
             self.optimizer,
             {
                 "obs": flat,
-                "actions": act_log.reshape(-1, WalkBatch.action_size),
+                "actions": act_log.reshape(-1, self.env.action_size),
                 "log_probs": logp.reshape(-1),
                 "advantages": advantages.reshape(-1),
                 "returns": returns.reshape(-1),
             },
-            mirror=(mirror_observation, mirror_action),
+            mirror=self.mirror,
         )
         # Updated after the policy step, so the step compares like with like.
         model.update_normalizer(torch.as_tensor(flat))
@@ -179,22 +182,37 @@ def main():
     args.push = skill.train_push if args.push is None else args.push
     args.out = args.out or skill.folder
 
-    torch.set_num_threads(4)
-    args.out.mkdir(parents=True, exist_ok=True)
     trainer = Trainer(args.robots, args.horizon, args.threads, args.push, args.seed, skill)
+    run_training(
+        trainer, args.out, args.million_steps * 1e6, args.resume,
+        lambda model: practice(model, args.threads, skill), describe,
+    )
+
+
+def describe(check):
+    return (
+        f"{check['distance']:+.2f} m drift {check['drift']:.2f} falls {check['falls']:.2f} "
+        f"up {check['seconds']:.1f} s steps {check['footsteps']:.0f} "
+        f"one-foot {check['one_foot_share']:.2f} gap {check['min_foot_gap']:.2f}"
+    )
+
+
+def run_training(trainer, out, total, resume, check_policy, describe):
+    """Train to `total` steps and write checkpoints, the history, and a state to resume from."""
+    torch.set_num_threads(4)
+    out.mkdir(parents=True, exist_ok=True)
     model = trainer.model
 
     def save(name):
         save_policy(
-            args.out / f"{name}.pt",
+            out / f"{name}.pt",
             model,
-            WalkBatch.observation_size,
-            WalkBatch.action_size,
+            trainer.env.observation_size,
+            trainer.env.action_size,
             trainer.steps,
         )
 
-    total = args.million_steps * 1e6
-    state_path = args.out / "training_state.pt"
+    state_path = out / "training_state.pt"
     progress = {
         "waiting": [["early", total / 12], ["mid", total / 3]],
         "next_check": 0.0,
@@ -203,7 +221,7 @@ def main():
         "history": [],
         "checks": [],
     }
-    if args.resume:
+    if resume:
         progress = trainer.load_state(state_path)
         print(f"continuing at {trainer.steps / 1e6:.2f}M steps", flush=True)
     else:
@@ -224,7 +242,7 @@ def main():
         if trainer.steps < progress["next_check"] and trainer.steps < total:
             continue
         progress["next_check"] = trainer.steps + check_every
-        check = practice(model, args.threads, skill)
+        check = check_policy(model)
         check.update(steps=trainer.steps, elapsed_s=progress["elapsed"])
         progress["checks"].append(check)
         saved = ""
@@ -233,7 +251,7 @@ def main():
             save("final")
             saved = " saved"
         trainer.save_state(state_path, progress)
-        (args.out / "train_history.json").write_text(
+        (out / "train_history.json").write_text(
             json.dumps(
                 {
                     "elapsed_s": progress["elapsed"],
@@ -247,14 +265,12 @@ def main():
         )
         print(
             f"{progress['elapsed'] / 60:6.1f} min {trainer.steps / 1e6:6.2f}M steps | practice "
-            f"{check['distance']:+.2f} m drift {check['drift']:.2f} falls {check['falls']:.2f} up {check['seconds']:.1f} s "
-            f"steps {check['footsteps']:.0f} one-foot {check['one_foot_share']:.2f} "
-            f"gap {check['min_foot_gap']:.2f} | reward {row['reward']:.2f} "
+            f"{describe(check)} | reward {row['reward']:.2f} "
             f"value fit {row['explained_variance']:.2f} noise {row['action_std']:.2f} "
             f"lr {row['lr']:.0e}{saved}",
             flush=True,
         )
-    print(f"saved checkpoints in {args.out}")
+    print(f"saved checkpoints in {out}")
 
 
 if __name__ == "__main__":

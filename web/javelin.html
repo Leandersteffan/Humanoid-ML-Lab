@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Throw a javelin | Humanoid-ML-Lab</title>
+  <meta name="description" content="A simulated Unitree G1 learns to throw a javelin. Watch it get better, or let it throw live in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="./">Humanoid-ML-Lab</a>
+    <a href="./#tiles">All skills</a>
+  </header>
+
+  <main>
+    <section class="wrap skill-head">
+      <h1>Learning to throw a javelin</h1>
+      <p>The G1 takes one step and throws a 400 g javelin as far as it can. A throw only counts if the tip lands first and the robot stays behind the line and on its feet.</p>
+    </section>
+
+    <section class="wrap">
+      <div id="view" class="choice big" aria-label="View"></div>
+      <div class="arena">
+        <div id="stage" class="stage"><p id="loading" class="loading">Loading the robot&hellip;</p></div>
+
+        <div id="contest" class="side">
+          <h2>Four robots, same start</h2>
+          <ol id="board" class="board"></ol>
+          <div class="player">
+            <button type="button" id="play">Pause</button>
+            <div class="slide"><input id="time" type="range" min="0" max="4" step="0.02" value="0" aria-label="Time in the throw"></div>
+            <output id="clock">0.0 s</output>
+          </div>
+          <div class="row"><span>Speed</span><div data-speed class="choice"></div></div>
+          <div class="row"><span>View</span><div data-camera class="choice"></div></div>
+          <p class="note">Drag the picture to look around. The dots show the javelin's path, one every 0.04 seconds.</p>
+        </div>
+
+        <div id="live" class="side" hidden>
+          <h2>Let it throw</h2>
+          <p class="note">Every throw is simulated in your browser and starts from a slightly different pose.</p>
+          <button type="button" id="throw" class="go" disabled>Throw</button>
+          <div class="row"><span>Robot</span><div id="checkpoint" class="choice"></div></div>
+          <div class="row"><span>Wind</span><div id="wind" class="choice"></div></div>
+          <div class="row"><span>Speed</span><div data-speed class="choice"></div></div>
+          <div class="row"><span>View</span><div data-camera class="choice"></div></div>
+          <p id="live-state" class="live-state" aria-live="polite"></p>
+          <ol id="throws" class="throws"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap two">
+      <div>
+        <h2>How it got better</h2>
+        <div id="curve" class="curve-box"></div>
+        <p class="note" id="trained"></p>
+      </div>
+      <div>
+        <h2>What it was given</h2>
+        <p>A rough sketch of a throw: eleven poses that say where the feet, the trunk, and the hand should be. A robot that only follows the sketch falls over backwards.</p>
+        <p>Balance, timing, and strength come from practice. It is paid for distance, for a clean point-first landing, and for staying close to the sketch. During the throw itself the arm is almost free. If the trunk leans more than 40 degrees, the distance pays less. It is charged for falling, for sliding, for bumping into itself, and for jerky movements.</p>
+      </div>
+    </section>
+
+    <section class="wrap facts">
+      <h2>Why the throw is physical</h2>
+      <div class="columns">
+        <div>
+          <h3>Real motors</h3>
+          <p id="motors"></p>
+        </div>
+        <div>
+          <h3>Human joints</h3>
+          <p>The elbow, wrists, and waist stop where a person's would. Arms, legs, head, and trunk collide, so nothing passes through the body.</p>
+        </div>
+        <div>
+          <h3>A free javelin</h3>
+          <p>Once the hand opens, only gravity, the air, and the ground act on it. The air pushes on the tail and turns the tip down.</p>
+        </div>
+        <div>
+          <h3>A simple grip</h3>
+          <p>The G1's hand cannot really grasp. The shaft is held at the palm, can pivot like between fingers, and is let go at a fixed moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Measured results</h2>
+      <div class="scroll"><table id="results"></table></div>
+      <p class="note" id="measured"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><a id="other" href="./">Next skill</a></p>
+    <p>By Leander Steffan. Robot model by Unitree Robotics from MuJoCo Menagerie. Physics by MuJoCo.</p>
+  </footer>
+
+  <script type="module" src="js/javelin.js"></script>
+</body>
+</html>
