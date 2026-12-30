@@ -28,13 +28,9 @@ export const SKILLS = [
   {
     name: "fencing",
     title: "Fence",
-    status: "planned",
-    line: "Lunge, parry, and get back on guard.",
-    prop: "foil",
-    pose: {
-      hip_pitch: both(0.55, -1.25), knee: both(0.15, 1.35), ankle_pitch: both(-0.55, -0.1),
-      shoulder_pitch: both(0.8, -1.45), shoulder_roll: both(1.0, -0.1), elbow: both(0.4, 1.35),
-    },
+    status: "trained",
+    page: "fencing.html",
+    line: "Lunge, parry, and touch the other robot first.",
   },
   {
     name: "drinking",

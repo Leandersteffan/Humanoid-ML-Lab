@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fence | Humanoid-ML-Lab</title>
+  <meta name="description" content="Two simulated Unitree G1 robots learn to fence against each other. Watch the lunges and parries, or let them fence live in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="./">Humanoid-ML-Lab</a>
+    <a href="./#tiles">All skills</a>
+  </header>
+
+  <main>
+    <section class="wrap skill-head">
+      <h1>Learning to fence</h1>
+      <p>Two G1s with an &eacute;p&eacute;e each. The whole body is a target. If both hit, the right of way decides: whoever attacked first gets the touch, unless the other one parried. They had a few lessons from a scripted coach. The rest they found out by fencing against each other.</p>
+    </section>
+
+    <section class="wrap">
+      <div id="view" class="choice big" aria-label="View"></div>
+      <div class="arena">
+        <div id="stage" class="stage"><p id="loading" class="loading">Loading the robots&hellip;</p></div>
+
+        <div id="recorded" class="side">
+          <h2>Recorded bouts</h2>
+          <ol id="bouts" class="board"></ol>
+          <div class="player">
+            <button type="button" id="play">Pause</button>
+            <div class="slide"><input id="time" type="range" min="0" max="4" step="0.01" value="0" aria-label="Time in the bout"><div id="ticks" class="ticks"></div></div>
+            <output id="clock">0.0 s</output>
+          </div>
+          <div class="row"><span>Speed</span><div data-speed class="choice"></div></div>
+          <div class="row"><span>View</span><div data-camera class="choice"></div></div>
+          <p class="note">These bouts were picked to show touches and parries. The table below says how often the final fencer really wins. Drag the picture to look around. Yellow marks on the time bar are parries that prevented a touch.</p>
+        </div>
+
+        <div id="live" class="side" hidden>
+          <h2>Let them fence</h2>
+          <p class="note">Every bout is simulated in your browser, so each one is different.</p>
+          <button type="button" id="fence" class="go" disabled>Fence!</button>
+          <div class="row"><span>Red</span><div id="left" class="choice"></div></div>
+          <div class="row"><span>Green</span><div id="right" class="choice"></div></div>
+          <div class="row"><span>Speed</span><div data-speed class="choice"></div></div>
+          <div class="row"><span>View</span><div data-camera class="choice"></div></div>
+          <p id="live-state" class="live-state" aria-live="polite"></p>
+          <ol id="results-live" class="throws"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap two">
+      <div>
+        <h2>How it got better</h2>
+        <div id="curve" class="curve-box"></div>
+        <p class="note" id="trained"></p>
+      </div>
+      <div>
+        <h2>Two things to learn</h2>
+        <p>First the body: step forward, step back, lunge, and bring guard and point wherever they should go. The robot practiced this with random orders until it could follow them without falling.</p>
+        <p>Then the head: a second network watches the opponent and gives those orders, 25 times a second. It first copied a scripted coach for a few minutes. After that it fenced mostly against itself and its own older versions, and most often against those that still beat it.</p>
+        <p id="paid"></p>
+      </div>
+    </section>
+
+    <section class="wrap facts">
+      <h2>Why it is physical</h2>
+      <div class="columns">
+        <div>
+          <h3>Real motors</h3>
+          <p id="motors"></p>
+        </div>
+        <div>
+          <h3>Blades that bend</h3>
+          <p>Each blade is made of four pieces with springs, tuned with the official bending test. When a point lands, the blade bows and gives way.</p>
+        </div>
+        <div>
+          <h3>Steel meets steel</h3>
+          <p>Blades, guards, and bodies collide a thousand times per second. A parry only works by really pushing the other blade aside.</p>
+        </div>
+        <div>
+          <h3>Human reactions</h3>
+          <p>A fencer sees its opponent 0.1 seconds late and a little blurred. Only contact between the blades is felt at once. After the start signal each one needs up to half a second to get going.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Measured results</h2>
+      <div class="scroll"><table id="results"></table></div>
+      <p class="note" id="measured"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><a id="other" href="./">Next skill</a></p>
+    <p>By Leander Steffan. Robot model by Unitree Robotics from MuJoCo Menagerie. Physics by MuJoCo.</p>
+  </footer>
+
+  <script type="module" src="js/fencing.js"></script>
+</body>
+</html>

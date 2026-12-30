@@ -48,8 +48,11 @@ const black = new THREE.MeshStandardMaterial({
 const plaster = new THREE.MeshStandardMaterial({ color: 0xb4c0c4, roughness: 1, flatShading: true });
 
 export class RobotModel {
-  constructor({ robot, parts }, { silhouette = false } = {}) {
+  // tint: colors the light parts a little, to tell two robots apart.
+  constructor({ robot, parts }, { silhouette = false, tint = null } = {}) {
     this.robot = robot;
+    const light = tint === null ? metal : metal.clone();
+    if (tint !== null) light.color.lerp(new THREE.Color(tint), 0.4);
     this.root = new THREE.Group();
     this.bodies = robot.bodies.map((body) => {
       const group = new THREE.Group();
@@ -66,7 +69,7 @@ export class RobotModel {
         : [],
     );
     for (const part of parts) {
-      const mesh = new THREE.Mesh(part.geometry, silhouette ? plaster : part.dark ? black : metal);
+      const mesh = new THREE.Mesh(part.geometry, silhouette ? plaster : part.dark ? black : light);
       mesh.castShadow = true;
       this.bodies[part.body].add(mesh);
     }

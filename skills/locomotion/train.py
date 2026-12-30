@@ -33,6 +33,8 @@ GAMMA = 0.99
 
 
 class Trainer:
+    target_kl = 0.01  # how far one update may move the policy
+
     def __init__(self, robots, horizon, threads, push_speed, seed, skill=SKILLS["walk"]):
         env = WalkBatch(
             robots, threads, push_speed=push_speed, speed=skill.speed, stepping=skill.stepping
@@ -122,6 +124,7 @@ class Trainer:
                 "returns": returns.reshape(-1),
             },
             mirror=self.mirror,
+            target_kl=self.target_kl,
         )
         # Updated after the policy step, so the step compares like with like.
         model.update_normalizer(torch.as_tensor(flat))

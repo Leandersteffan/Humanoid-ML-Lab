@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# older versions of the fencer from training, 20 MB
+artifacts/fencing/tactics/pool/

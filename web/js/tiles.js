@@ -3,6 +3,7 @@
 import { blendThrow } from "./contest.js";
 import { Field, javelinModel, placeJavelin } from "./field.js";
 import { COLORS, PushArrow, RobotModel, THREE, Track, blend, lights } from "./scene.js";
+import { Pair, Strip, boutSize } from "./strip.js";
 
 function stick(from, to, radius, color) {
   const a = new THREE.Vector3(...from);
@@ -20,16 +21,7 @@ function stick(from, to, radius, color) {
 // Props are placed in the world, at the right hand of the finished pose.
 function addProp(kind, scene, hand) {
   const { x, y, z } = hand;
-  if (kind === "foil") {
-    scene.add(stick([x, y, z], [x + 0.95, y, z + 0.06], 0.007, COLORS.track));
-    const guard = new THREE.Mesh(
-      new THREE.SphereGeometry(0.055, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: COLORS.track, side: THREE.DoubleSide }),
-    );
-    guard.position.set(x + 0.08, y, z);
-    guard.rotation.z = -Math.PI / 2;
-    scene.add(guard);
-  } else if (kind === "cup") {
+  if (kind === "cup") {
     scene.add(stick([x + 0.03, y, z - 0.03], [x + 0.03, y, z + 0.08], 0.037, COLORS.track));
   } else if (kind === "wheel") {
     const wheel = new THREE.Mesh(
@@ -108,6 +100,33 @@ export class TilePainter {
           camera.position.set(1.6, -4.3, 1.35);
           camera.lookAt(0.45, 0, 0.85);
           sun.position.set(3, -4, 7);
+        },
+      };
+    });
+  }
+
+  fencing(canvas, facts, raw, settings) {
+    const state = (i) => new Float32Array(raw, facts.offset + i * boutSize * 4, boutSize);
+    this.view(canvas, (scene, camera) => {
+      scene.background = new THREE.Color(COLORS.sky);
+      scene.fog = new THREE.Fog(COLORS.sky, 7, 20);
+      const sun = lights(scene);
+      const pair = new Pair(scene, this.shape);
+      scene.add(new Strip(settings.strip).group);
+      let before = 0;
+      return {
+        update: (time) => {
+          const now = time % (facts.count / 50 + 0.7);
+          if (now < before) pair.clear();
+          before = now;
+          const at = Math.min(now * 50, facts.count - 1.001);
+          const first = Math.floor(at);
+          pair.show(state(first), state(first + 1), at - first, now, facts.touches);
+          const { middle } = pair;
+          camera.position.set(middle - 0.5, -4.6, 1.5);
+          camera.lookAt(middle, 0, 0.72);
+          sun.position.set(middle + 3, -4, 7);
+          sun.target.position.set(middle, 0, 0);
         },
       };
     });

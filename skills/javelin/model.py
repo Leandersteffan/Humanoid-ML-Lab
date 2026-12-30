@@ -124,14 +124,15 @@ def grip_quat():
     return quat
 
 
-def thrower_xml():
+def athlete_root(shapes=SHAPES):
+    """The G1 with motors that fade with speed, human joint stops, and simple body shapes."""
     root = ET.fromstring(web_xml())
     bodies = {body.get("name"): body for body in root.iter("body")}
     for body in bodies.values():
         for geom in body.findall("geom"):
             if geom.get("contype") == "2":
                 body.remove(geom)
-    for name, (body, ends, radius) in SHAPES.items():
+    for name, (body, ends, radius) in shapes.items():
         ET.SubElement(
             bodies[body], "geom", name=name, type="capsule", fromto=_numbers(ends),
             size=_numbers(radius), mass="0", group="4", conaffinity="0",
@@ -151,6 +152,12 @@ def thrower_xml():
         if kind in HUMAN_RANGE:
             joint.set("range", _numbers(HUMAN_RANGE[kind]))
             motor.set("ctrlrange", _numbers(HUMAN_RANGE[kind]))
+    return root
+
+
+def thrower_xml():
+    root = athlete_root()
+    bodies = {body.get("name"): body for body in root.iter("body")}
 
     # The fingers: a tiny body that can pivot against a soft spring.
     grip = ET.SubElement(

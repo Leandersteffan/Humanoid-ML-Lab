@@ -29,6 +29,12 @@ function fact(data) {
     const final = data.report.results.at(-1);
     return `${final.mean_distance_m.toFixed(1)} m on average. ${final.valid_throws} of ${final.throws} throws count.`;
   }
+  if (data.name === "fencing") {
+    const strangers = data.report.results.filter((r) => r.opponent.startsWith("stranger"));
+    const share = strangers.reduce((sum, r) => sum + r.won, 0) / strangers.length;
+    const [parried, dangerous] = ["parried", "would_land"].map((k) => strangers.reduce((sum, r) => sum + r.defence[k], 0));
+    return `Wins ${Math.round(share * 100)}% of its bouts against strangers and parries ${Math.round((100 * parried) / dangerous)}% of their dangerous attacks.`;
+  }
   const { calm, pushed } = data.report.results.find((r) => r.name === "final");
   const caught = Math.round((1 - pushed.fall_share) * pushed.episodes);
   const start = data.speed > 0
@@ -49,6 +55,12 @@ async function main() {
     if (skill.name === "javelin") {
       const throws = await loadRecordings(data.javelin, 43);
       painter.throwing(canvas, throws.at(-1), data.javelin.settings);
+      return;
+    }
+    if (skill.name === "fencing") {
+      const raw = await fetch("data/fencing/recordings.bin").then((r) => r.arrayBuffer());
+      const { bouts, settings } = data.fencing;
+      painter.fencing(canvas, bouts.find((b) => b.result.kind === "riposte") ?? bouts.at(-1), raw, settings);
       return;
     }
     const recordings = await loadRecordings(data[skill.name]);

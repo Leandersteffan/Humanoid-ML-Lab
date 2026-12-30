@@ -1,4 +1,4 @@
-// The learning curve: one line, the three saved checkpoints, and a readout on hover.
+// The learning curve: one line, the saved checkpoints, and a readout on hover.
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -24,17 +24,21 @@ const VIEWS = {
     value: (p) => p.distance, unit: "m",
     label: "Distance of the throw over the course of training",
   },
+  fencing: {
+    value: (p) => p.won * 100, unit: "% of its bouts won", ticks: [0, 25, 50, 75, 100], top: 100,
+    label: "Share of bouts won against the scripted partners over the course of training", of: "decisions",
+  },
 };
 
 export function learningCurve(host, data) {
-  const { value, unit, goal, goalName, label, ticks: fixed } = VIEWS[data.name];
+  const { value, unit, goal, goalName, label, ticks: fixed, top: most, of = "steps" } = VIEWS[data.name];
   const highest = Math.max(...data.curve.map(value));
   const spacing = highest > 12 ? 5 : 2;
   const ticks = fixed ?? Array.from({ length: Math.floor(highest / spacing) + 2 }, (_, i) => i * spacing);
-  const top = goal ? goal * 1.15 : Math.max(highest * 1.1, ticks.at(-1));
+  const top = most ? most : goal ? goal * 1.15 : Math.max(highest * 1.1, ticks.at(-1));
   const low = Math.min(0, ...data.curve.map(value));
   const last = data.curve.at(-1).steps;
-  const saved = data.report.results.filter((r) => ["early", "mid", "final"].includes(r.name));
+  const saved = (data.stages ?? data.report.results).filter((r) => ["early", "lessons", "mid", "final"].includes(r.name));
 
   const draw = () => {
     host.replaceChildren();
@@ -58,7 +62,7 @@ export function learningCurve(host, data) {
     for (let s = 0; s <= last; s += every) {
       add(svg, "text", { x: x(s), y: height - 26, "text-anchor": "middle" }, `${s / 1e6}`);
     }
-    add(svg, "text", { x: width - box.right, y: height - 6, "text-anchor": "end" }, "million training steps");
+    add(svg, "text", { x: width - box.right, y: height - 6, "text-anchor": "end" }, `million training ${of}`);
     add(svg, "path", { class: "curve", d: data.curve.map((p, i) => `${i ? "L" : "M"}${x(p.steps)},${y(value(p))}`).join("") });
     for (const { name, training_steps: at } of saved) {
       const near = data.curve.reduce((a, b) => (Math.abs(b.steps - at) < Math.abs(a.steps - at) ? b : a));
@@ -81,7 +85,7 @@ export function learningCurve(host, data) {
       dot.setAttribute("cy", y(value(p)));
       [cross, dot].forEach((e) => e.setAttribute("visibility", "visible"));
       tip.hidden = false;
-      tip.innerHTML = `<b>${value(p).toFixed(1)} ${unit}</b> after ${(p.steps / 1e6).toFixed(1)} M steps<br>${Math.round(p.falls * 100)}% falls`;
+      tip.innerHTML = `<b>${value(p).toFixed(unit === "m" || unit === "s" ? 1 : 0)}${unit.startsWith("%") ? "" : " "}${unit}</b> after ${(p.steps / 1e6).toFixed(1)} M ${of}<br>${Math.round(p.falls * 100)}% falls`;
       tip.style.left = `${Math.min(width - 190, Math.max(0, px + 12))}px`;
     };
     svg.addEventListener("pointermove", show);
