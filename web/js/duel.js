@@ -203,6 +203,7 @@ export class Live extends Player {
     this.data = data;
     this.title = title;
     this.names = ["final", "final"];
+    this.wanted = [...this.names]; // chosen, but perhaps still loading
     this.networks = new Map();
     this.fencing = false;
   }
@@ -223,7 +224,9 @@ export class Live extends Player {
   }
 
   async use(side, name) {
+    this.wanted[side] = name;
     await this.network(name);
+    if (this.wanted[side] !== name) return;
     this.names[side] = name;
     if (this.bout && !this.fencing) this.prepare();
   }
@@ -244,8 +247,16 @@ export class Live extends Player {
     this.start();
   }
 
-  begin() {
-    if (!this.bout || this.fencing) return;
+  async begin() {
+    if (!this.bout || this.fencing || this.waiting) return;
+    this.waiting = true;
+    try {
+      await Promise.all(this.wanted.map((name) => this.network(name)));
+    } finally {
+      this.waiting = false;
+    }
+    if (!this.active) return;
+    this.names = [...this.wanted];
     this.prepare();
     this.fencing = true;
     this.onChange?.({ phase: "fencing" });
